@@ -6,10 +6,9 @@
   const panels = [...flow.querySelectorAll("[data-flow-copy]")];
   const wings = [...flow.querySelectorAll("[data-flow-step]")];
   const announcement = flow.querySelector("[role=status]");
-  const hover = matchMedia("(hover: hover) and (pointer: fine)");
   const names = ["alt","morgan","david"];
   let selected = cards.findIndex(c=>c.dataset.flowCard===flow.dataset.flowActive);
-  let hoverJob, touch, ignoreClickUntil = 0;
+  let touch, ignoreClickUntil = 0;
   const index = (i) => (i + cards.length) % cards.length;
   const title = i => panels[i].querySelector("h2").textContent;
   function select(i, announce = false) {
@@ -36,45 +35,25 @@
       panels[n].inert = !current;
       if (!current) panels[n].setAttribute("aria-hidden","true");
     });
-    for (const wing of wings) {
-      const step = Number(wing.dataset.flowStep);
-      const next = index(selected+step);
-      wing.setAttribute("aria-label", "Select " + title(next));
-      wing.querySelector(".flow-wing-name").textContent = panels[next].querySelector(".flow-character").textContent;
-    }
     try { sessionStorage.setItem("portfolio-coverflow",id); } catch {}
     if (announce) announcement.textContent = title(selected) + ", " + (selected+1) + " of " + cards.length;
   }
   select(Math.max(0,selected));
   for (const wing of wings) {
     const step = Number(wing.dataset.flowStep);
-    let fromHover = null;
-    wing.addEventListener("pointerenter", event => {
-      if (!hover.matches || event.pointerType !== "mouse" || touch || flow.querySelector(':focus-visible')) return;
-      clearTimeout(hoverJob);
-      fromHover = index(selected + step);
-      hoverJob = setTimeout(()=>select(fromHover), 105);
-    });
-    wing.addEventListener("pointerleave", () => {clearTimeout(hoverJob);fromHover = null;});
     wing.addEventListener("click", event => {
       if (event.detail && performance.now()<ignoreClickUntil) return;
-      clearTimeout(hoverJob);
-      if (event.detail && event.pointerType === "mouse" && fromHover !== null) {
-        select(fromHover);
-        location.assign(cards[selected].href);
-      } else select(selected + step, true);
+      select(selected + step, true);
     });
   }
   flow.addEventListener("keydown", event => {
     const step = {ArrowLeft:-1,ArrowRight:1}[event.key];
     if (!step || event.altKey || event.metaKey || event.ctrlKey) return;
     event.preventDefault();
-    clearTimeout(hoverJob);
     select(selected+step,true);
   });
   stage.addEventListener("pointerdown", event => {
     if (event.pointerType === "mouse" || !event.isPrimary) return;
-    clearTimeout(hoverJob);
     touch = {id:event.pointerId,x:event.clientX,y:event.clientY};
   });
   stage.addEventListener("pointerup", event => {

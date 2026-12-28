@@ -283,8 +283,8 @@ function coverFlow(){
    const c=caseStudies[item.id], current=item.id===selected;
    return '<a class="flow-card" data-flow-card="'+item.id+'" data-position="'+position(i)+'" href="'+caseUrl(item)+'" aria-label="'+escapeHtml(c.title)+'"'+(current?'':' tabindex="-1" aria-hidden="true"')+'>'+projectArt(c,true,"",current).replace('loading="lazy"','loading="eager" fetchpriority="low"')+'</a>';
  }).join("")
- + '<button type="button" class="flow-wing flow-wing--left" data-flow-step="-1" aria-label="Previous project"><span aria-hidden="true">&#8249;</span><span class="flow-wing-name" aria-hidden="true"></span></button>'
- + '<button type="button" class="flow-wing flow-wing--right" data-flow-step="1" aria-label="Next project"><span aria-hidden="true">&#8250;</span><span class="flow-wing-name" aria-hidden="true"></span></button>'
+ + '<button type="button" class="flow-wing flow-wing--left" data-flow-step="-1" aria-label="Previous project"><span aria-hidden="true">&#8249;</span></button>'
+ + '<button type="button" class="flow-wing flow-wing--right" data-flow-step="1" aria-label="Next project"><span aria-hidden="true">&#8250;</span></button>'
  + '</div><div class="flow-copy">'
  + list.map(item=>{
    const c=caseStudies[item.id], current=item.id===selected;

@@ -94,9 +94,6 @@
 .case-study .mermaid-figure .graph-caption{margin:.35rem auto;max-width:66ch;padding:0 12px}
 .case-study .diagram-surface:focus-within .mermaid-trigger{outline-offset:-2px}
 
-.flow-wing {grid-template-rows:1fr auto;row-gap:7px}
-.flow-wing-name{font-size:.77rem;line-height:1.12;color:var(--ink);background:var(--paper);padding:4px 6px;border-radius:2px;white-space:nowrap;align-self:start}
-@media (max-width:760px){.flow-wing{grid-template-rows:1fr;row-gap:0}.flow-wing-name{display:none}}
 .case-study .media-image,.case-study .diagram-surface .mermaid-trigger{position:relative}
 .case-study .media-image::after,.case-study .diagram-surface .mermaid-trigger::after{
   content:"⤢";position:absolute;right:7px;top:7px;display:grid;place-items:center;
