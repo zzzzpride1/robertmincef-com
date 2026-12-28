@@ -137,7 +137,7 @@ const davidMartinez = {
       },
       {
         "kind": "text",
-        "text": "Julio's Satara leads V to Totentanz. The shard explains how Maelstrom recovered and modified it after his death."
+        "text": "Julio's Satara leads V to Totentanz. The shard explains how Maelstrom salvaged and modified it after his death."
       },
       {
         "slot": "narrative-1",
@@ -452,7 +452,7 @@ const davidMartinez = {
       },
       {
         "kind": "text",
-        "text": "A separate Section plays V's recovery and stand-up animation before returning control. Checkpoint Node #141, at the start of the scene, now runs with Save Lock disabled."
+        "text": "A separate scene section plays V's stand-up animation before returning control. Version 1.1 fixed the Save Lock that persisted after the scene."
       },
       {
         "kind": "mermaid",

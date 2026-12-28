@@ -126,7 +126,7 @@ const caseStudies = {
     "collab": [
       [
         "dnbnhlp",
-        "Implemented the weapon and cyberware mechanics, including the custom Gorilla Arms. We tuned the balance together."
+        "Implemented the weapon and cyberware abilities, including David's Gorilla Arms. We balanced the equipment together."
       ],
       [
         "MrBilL61",

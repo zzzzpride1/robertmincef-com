@@ -88,7 +88,7 @@ const altCunningham = {
       },
       {
         "kind": "heading",
-        "text": "A duel that turns into a race against recovery",
+        "text": "T-Bug's reinforcements",
         "anchor": "boss"
       },
       {
@@ -97,7 +97,7 @@ const altCunningham = {
       },
       {
         "kind": "text",
-        "text": "When she retreats and calls reinforcements, the fastest way to limit her recovery is to clear the soldiers. The final phase returns to a direct fight, with more frequent and more dangerous uploads. V can use quickhacks to limit her movement or prevent new uploads, so the encounter changes priorities rather than just raising her Health."
+        "text": "Killing the reinforcements sooner gives T-Bug less time to heal. The final phase returns to a direct fight, with more frequent and more dangerous uploads. V can use quickhacks to limit her movement or prevent new uploads, so the encounter changes priorities rather than just raising her Health."
       },
       {
         "kind": "image",
@@ -135,7 +135,7 @@ const altCunningham = {
         "kind": "image",
         "src": "assets/alt-release/investigation-nodes.svg",
         "alt": "Quest-phase excerpt showing the body-scan and document counters and the shard-insertion check.",
-        "caption": "Scanned bodies and recovered documents are tracked separately."
+        "caption": "Separate counters track body scans and documents read."
       },
       {
         "kind": "image",
@@ -181,7 +181,7 @@ const altCunningham = {
       },
       {
         "kind": "text",
-        "text": "Pandora’s Box starts with a job from Wakako in North Oak. The stolen data, not the briefing, gives V a reason to follow the second case. Copy of A follows that lead through the laboratory and into Arasaka Tower, at the site where Johnny went looking for Alt. The location makes the connection without requiring the player to settle how much of T-Bug’s intent is still her own."
+        "text": "Pandora’s Box starts with a job from Wakako in North Oak. The stolen data, not the briefing, gives V a reason to follow the second case. Copy of A follows that lead through the laboratory and into Arasaka Tower, at the site where Johnny went looking for Alt. The Tower records leave it unclear how much control T-Bug still has."
       }
     ],
     "challenges-iteration-results": [
@@ -195,7 +195,7 @@ const altCunningham = {
       },
       {
         "kind": "text",
-        "text": "The Arasaka Lazarus Mk.1 integrates Soulkiller: activating Overclock converts a nearby eligible enemy, and direct uploads unlock at Tier 3. Soulkiller temporarily turns a living enemy into an ally; the deck rewards successful conversions and ally kills with faster uploads and RAM recovery."
+        "text": "The Arasaka Lazarus Mk.1 comes with Soulkiller, which temporarily turns enemies into allies. Activating Overclock converts a nearby eligible enemy. At Tier 3, V can upload Soulkiller directly. The deck speeds up quickhack uploads after a conversion and restores RAM when a converted enemy gets a kill."
       },
       {
         "kind": "avif",
