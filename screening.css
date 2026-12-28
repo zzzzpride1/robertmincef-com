@@ -19,6 +19,7 @@ body{line-height:1.64;}
  font:650 clamp(3.2rem,7.2vw,6.85rem)/.97 var(--display);
  letter-spacing:-.06em;
 }
+.projects-home .editorial-intro h1{caret-color:transparent;cursor:default;}
 .editorial-intro .professional-title{margin-top:12px;font-weight:550;color:var(--accent);}
 .editorial-intro .intro-note{max-width:35ch;font-size:clamp(.94rem,1.4vw,1.09rem);}
 .featured-project {
