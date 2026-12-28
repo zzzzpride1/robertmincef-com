@@ -42,17 +42,17 @@ const projectMedia = {
       "narrative-1": [{
         videoId: "jtWLMziRQVw",
         label: "David’s revolver",
-        caption: "Muamar’s note accompanies David’s revolver.",
+        caption: "",
       }],
       "narrative-2": [{
         videoId: "XGz0NIpBU5I",
         label: "Failsafe at NCX Spaceport",
-        caption: "V follows Lucy’s trail to NCX Spaceport.",
+        caption: "The default pickup in the NCX lobby.",
       }],
       "narrative-3": [{
         videoId: "1yNAWARqWS4",
         label: "Dynamo at Totentanz",
-        caption: "V finds Julio’s modified weapon at Totentanz.",
+        caption: "The pickup inside Totentanz.",
       }],
     },
   },

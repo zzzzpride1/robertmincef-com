@@ -46,7 +46,7 @@ const altCunningham = {
       },
       {
         "kind": "text",
-        "text": "I wanted the way in to change the first problem V had to solve. The drainage tunnel bypasses the perimeter but puts V under a camera at the exit. The breach in the eastern wall offers a different approach via scaffolding. The lead about the front gate is not a third entrance: V can contact Wakako from the gate and ask for another way in."
+        "text": "I designed two infiltration routes with different security risks. The drainage tunnel bypasses the perimeter but puts V under a camera at the exit. The breach in the eastern wall offers a different approach via scaffolding. Players who investigate the main gate can contact Wakako for additional information about getting inside."
       },
       {
         "kind": "text",
