@@ -103,7 +103,7 @@ const altCunningham = {
         "kind": "image",
         "src": "assets/alt-release/tower-encounter.jpg",
         "alt": "Maxizee’s custom character holding the Saisei katana.",
-        "caption": "Saisei with its blade illuminated. Screenshot: Maxizee."
+        "caption": "Saisei with its blade illuminated.", "credit": { "text": "Media by Maxizee." }
       }
     ],
     "technical-implementation": [
@@ -204,7 +204,7 @@ const altCunningham = {
         "alt": "Soulkiller temporarily converts a hostile NPC into an ally.",
         "caption": "Soulkiller turns an enemy into an ally for a limited time.",
         "credit": {
-          "text": "Capture by dnbnhlp."
+          "text": "Media by dnbnhlp."
         }
       }
     ]

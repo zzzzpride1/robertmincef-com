@@ -42,7 +42,7 @@ const projectMedia = {
       "narrative-1": [{
         videoId: "jtWLMziRQVw",
         label: "David’s revolver",
-        caption: "",
+        caption: "Sandy behind Muamar’s garage.",
       }],
       "narrative-2": [{
         videoId: "XGz0NIpBU5I",

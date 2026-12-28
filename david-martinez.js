@@ -1,6 +1,6 @@
 // Populate the media src and optional caption fields when assets are ready.
 const davidMartinez = {
-  "pitch": "Two connected quests recover equipment from the Edgerunners crew and end with a custom braindance.",
+  "pitch": "V tracks down and loots the Edgerunners' gear across two quests that end with a custom braindance.",
   "category": "Narrative quest design",
   "overview": {
     "role": "Quest designer",
@@ -216,7 +216,7 @@ const davidMartinez = {
       },
       {
         "kind": "text",
-        "text": "I chose The Offspring's song for the recovery quest because it fits the gap between the crew's plans and what happened to them."
+        "text": "I chose The Offspring's song for The Kids Aren't Alright because it fits the gap between the crew's plans and what happened to them."
       },
       {
         "kind": "heading",
@@ -236,7 +236,7 @@ const davidMartinez = {
       },
       {
         "kind": "text",
-        "text": "Players can start the weapon recoveries without waiting for Over the Edge to finish."
+        "text": "Players can start looking for the weapons without waiting for Over the Edge to finish."
       },
       {
         "kind": "text",
@@ -379,7 +379,7 @@ const davidMartinez = {
         "kind": "mermaid",
         "diagram": "david-dynamo",
         "title": "Dynamo: Totentanz pickup",
-        "alt": "Quest facts from The Pickup determine where Dynamo appears. V can recover the weapon in either location and continue the quest."
+        "alt": "Quest facts from The Pickup determine where Dynamo appears. V can loot the weapon in either location and continue the quest."
       },
       {
         "kind": "mermaid",
