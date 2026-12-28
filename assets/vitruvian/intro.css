@@ -66,3 +66,26 @@ html[data-vitruvian="opening"] .vit-portal{mask-image:radial-gradient(circle at 
   .vit-statement{font-size:clamp(1.15rem,.81vw,1.53rem)}
   .vit-role{font-size:clamp(1.22rem,.85vw,1.55rem)}
 }
+
+/* Anchor paired labels by their inner edges so different word widths do not shift the guides. */
+.vit-note[data-align="left"]{transform:translate(-100%,-50%);text-align:right}
+.vit-note[data-align="right"]{transform:translate(0,-50%);text-align:left}
+.vit-note[data-align="left"] .vit-note-text{margin-right:2px}
+.vit-note[data-align="right"] .vit-note-text{margin-left:2px}
+@media (max-width:480px){
+  .vit-figure{width:min(100%,53svh,calc(100vw - 84px))}
+  .vit-note[data-id="level-design"] .vit-word{display:block}
+  .vit-note[data-id="scripting"]{left:calc(var(--left) + 5.4px)}
+  .vit-note[data-id="level-design"]{left:calc(var(--left) - 5.4px)}
+}
+@media (min-width:821px) and (max-width:1100px){
+  .vit-hero{gap:clamp(40px,6.1vw,65px)}
+  .vit-figure{width:min(88%,76svh,810px);margin-inline:9px auto}
+}
+@media (min-width:1101px) and (max-width:1299px){
+  .vit-note[data-id="level-design"] .vit-word{display:block}
+}
+@media (min-width:1300px){
+  .vit-figure{left:-12px}
+  .vit-copy{position:relative;left:36px}
+}
