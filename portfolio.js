@@ -1,0 +1,658 @@
+"use strict";
+
+const projects = [
+  {
+    id: "sympathy-for-the-devil", art: "morgan", character: "Morgan Blackhand",
+    status: "Released", type: "Exploration quest",
+    pitch: morganBlackhand.pitch, editorial: morganBlackhand,
+    release: "https://www.nexusmods.com/cyberpunk2077/mods/28305",
+  },
+  {
+    id: "kids-arent-alright", art: "david", character: "David Martinez",
+    status: "Released", type: "Two connected quests",
+    pitch: davidMartinez.pitch, editorial: davidMartinez,
+    release: "https://www.nexusmods.com/cyberpunk2077/mods/29097",
+  },
+  {
+    id: "pandoras-box", art: "alt", character: "Alt Cunningham",
+    status: "Released", date: "27 December 2026", title: "Alt Cunningham – Pandora’s Box", type: "Infiltration & investigation",
+    release: "https://www.nexusmods.com/cyberpunk2077/mods/31654",
+    pitch: altCunningham.pitch, editorial: altCunningham,
+  },
+];
+
+const fieldChapters = [
+  {id: "creative-intent", title: "Project influences and scope"},
+  {id: "narrative-design", title: "Story and quest progression"},
+  {id: "design-sample", title: "Quest & gameplay design"},
+  {id: "technical-implementation", title: "Quest and scene implementation"},
+  {id: "challenges-iteration-results", title: "Development and release history"},
+];
+
+const fieldQuests = {
+  "sympathy-for-the-devil": [
+    {id: "sympathy-for-the-devil", title: "Sympathy for the Devil", media: []},
+  ],
+  "kids-arent-alright": [
+    {id: "the-kids-arent-alright", title: "The Kids Aren't Alright", media: []},
+    {id: "running-on-empty", title: "Running on Empty", media: []},
+  ],
+  "pandoras-box": altCunningham.quests,
+};
+
+const params = new URLSearchParams(location.search);
+const legacyProject = projects.find(({id}) => location.hash === "#project-" + id || location.hash === "#" + id)?.id;
+const requestedProject = params.get("project") || legacyProject;
+if (legacyProject && !params.has("project")) {
+  const canonical = "?project=" + legacyProject;
+  try {
+    history.replaceState(null, "", canonical);
+  } catch {
+    // File previews can restrict URL changes through the history API.
+    location.replace(canonical);
+  }
+}
+const project = projects.find(({id}) => id === requestedProject);
+// Older ?view=work URLs use the same Cover Flow as the homepage.
+const view = project ? "case" : params.get("view") === "about" ? "about" : "home";
+const fieldBlocks = project ? chaptersWithVideo(project.editorial.chapters, projectMedia[project.id] || {}, project.art) : {};
+const activeQuests = project ? fieldQuests[project.id] : [];
+const mediaEntries = Object.values(fieldBlocks).flat();
+const conceptualDiagrams = mediaEntries.filter(block => block.kind === "mermaid" && /^[a-z0-9-]+$/.test(block.diagram) &&
+    Object.hasOwn(diagramDimensions, block.diagram))
+  .map(({diagram, title, alt, caption}) => ({id: diagram, title, alt, caption, src: "assets/diagrams/" + diagram + ".svg?v=polish23"}));
+const diagramsById = new Map(conceptualDiagrams.map(diagram => [diagram.id, diagram]));
+const questGraphs = (project?.editorial?.questGraphs?.items || [])
+  .filter(graph => mediaPath(graph.src) && /\.(png|svg)$/i.test(graph.src));
+const graphPlacements = new Set(mediaEntries.filter(block => block.kind === "quest-graph").map(block => block.graph));
+
+function chaptersWithVideo(chapters, placements, artwork) {
+  const merged = {...chapters};
+  const videos = entries => (entries || []).map(entry => ({
+    kind: "youtube", artwork, poster: "assets/video-posters/" + entry.videoId + ".jpg", ...entry,
+  }));
+  for (const [chapter, slots] of Object.entries(placements)) {
+    merged[chapter] = [
+      ...videos(slots[""]),
+      ...(chapters[chapter] || []).flatMap(block => {
+        const replacements = slots[block.slot];
+        if (!replacements) return [block];
+        return [...videos(replacements), ...(block.src || block.videoId ? [block] : [])];
+      }),
+    ];
+  }
+  return merged;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[char]);
+}
+
+function caseUrl(item) {
+  return "?project=" + item.id;
+}
+
+const active = value => view === value || (value === "work" && view === "case") ? ' aria-current="page"' : "";
+const arrow = '<span class="arrow" aria-hidden="true">↗</span>';
+
+function image(item, className = "", eager = false) {
+  return `<span class="cover ${className}" data-art="${item.art}">
+    <img src="assets/${item.art}.webp" width="1440" height="1080" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+    <span class="cover-label">Cover artwork</span>
+  </span>`;
+}
+
+function gallery(items) {
+  return `<div class="gallery">${items.map(item => `<article class="project-tile">
+    <a class="tile-link" href="${caseUrl(item)}">
+      ${image(item)}
+      <div class="tile-heading"><h3>${item.character}</h3>${arrow}</div>
+      <p class="tile-title">${fieldQuests[item.id].map(quest => escapeHtml(quest.title)).join(" · ")}</p>
+    </a>
+    <p class="tile-meta">${item.status} <span aria-hidden="true">/</span> ${item.type}</p>
+  </article>`).join("")}</div>`;
+}
+
+function header() {
+  return `<header class="site-header">
+    <div class="shell mast">
+      <a class="brand" href="?" aria-label="Robert Mincef, home">
+        <span>Robert Mincef</span>
+      </a>
+      <nav class="primary" aria-label="Primary">
+        <a href="?"${active("home")}>Projects</a>
+        <a href="?view=about"${active("about")}>About</a>
+      </nav>
+    </div>
+  </header>`;
+}
+
+function contactLinks({showAddress = false} = {}) {
+  const links = [];
+  const {email, linkedin, cv} = portfolioConfig;
+  links.push(["Nexus Mods profile", "https://www.nexusmods.com/profile/sinofpride1"]);
+  if (/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) links.push([showAddress ? email : "Email", "mailto:" + email.split("@").map(encodeURIComponent).join("@")]);
+  if (/^https:\/\/(?:[a-z]{2}\.|www\.)?linkedin\.com\/in\/[\w%-]+\/?$/i.test(linkedin)) links.push(["LinkedIn", linkedin]);
+  const cvPath = mediaPath(cv);
+  if (cvPath && /\.pdf$/i.test(cvPath)) links.push(["Download CV", cvPath, " download"]);
+  return links.length ? `<ul class="contact-links">${links.map(([label, url, attributes = ""]) =>
+    `<li><a href="${escapeHtml(url)}"${attributes}>${escapeHtml(label)}</a></li>`).join("")}</ul>` : "";
+}
+
+function footer() {
+  return `<footer class="shell site-footer">
+    <p><a href="?">Robert Mincef</a></p>
+    ${contactLinks()}
+  </footer>`;
+}
+
+function home() {
+  return `<main id="main" tabindex="-1" class="shell">
+    <section class="home-hero">
+      <div class="home-intro">
+        <p class="eyebrow">Independent quest designer</p>
+        <h1>Robert Mincef</h1>
+        <p class="hero-lead">I design and implement original quests for Cyberpunk 2077, combining narrative design, gameplay scripting and in-engine implementation.</p>
+      </div>
+    </section>
+    <section class="home-work" aria-labelledby="home-work-heading">
+      <div class="section-head"><h2 id="home-work-heading">Selected work</h2></div>
+      ${gallery(projects)}
+    </section>
+  </main>`;
+}
+
+function work() {
+  return `<main id="main" tabindex="-1" class="shell work">
+    <div class="work-head">
+      <h1>Portfolio</h1>
+      <p>Five original quests across three projects in <em>Cyberpunk 2077</em>, built in collaboration with dnbnhlp.</p>
+    </div>
+    ${gallery(projects)}
+  </main>`;
+}
+
+function roleCredits() {
+  return `<dl class="credits">
+    <div><dt>Robert Mincef</dt><dd>Creative direction, quest design and quest implementation</dd></div>
+    <div><dt>dnbnhlp</dt><dd>Gameplay scripting and tuning in REDscript and TweakXL</dd></div>
+  </dl>`;
+}
+
+function about() {
+  const contact = contactLinks();
+  return `<main id="main" tabindex="-1" class="shell about">
+    <p class="eyebrow">Quest &amp; Technical Designer</p>
+    <h1>About me</h1>
+    <div class="about-grid">
+      <p class="about-lead">I design and implement quests for <em>Cyberpunk 2077</em>.</p>
+      <div class="copy">
+        <p>My work includes branching objectives, environmental storytelling, level layout and first-person cinematics. I build and script these projects in Cyberpunk 2077 using WolvenKit and WorldBuilder.</p>
+        <p>I spent ten years in the Bucharest National Opera’s children’s choir and performed as a soloist in rock shows.</p>
+        <h2>Collaboration</h2>
+        ${roleCredits()}
+        <section class="about-education" aria-labelledby="education-heading">
+          <h2 id="education-heading">Education</h2>
+          <ul>
+            <li>Bachelor’s degree in Biochemistry</li>
+            <li>Master’s degree in Biochemistry and Molecular Biology</li>
+          </ul>
+        </section>
+        ${contact ? `<section aria-labelledby="contact-heading"><h2 id="contact-heading">Contact</h2>${contact}</section>` : ""}
+      </div>
+    </div>
+  </main>`;
+}
+
+const graphForDiagram = {"alt-infiltration":"alt-gig","david-dependencies":"david-martinez","morgan-narrative-trail":"morgan-blackhand"};
+function diagramFigure(diagram, showTitle = true, graph = "") {
+  if (!diagram) return "";
+  const [width,height] = diagramDimensions[diagram.id];
+  const evidence = graph ? mediaEntries.find(b=>b.kind==="technical-quest-graph"&&b.graph===graph) : null;
+  let html = '<figure class="quest-figure mermaid-figure">'
+    +(showTitle ? '<figcaption>'+escapeHtml(diagram.title)+'</figcaption>' : '')
+    +'<div class="diagram-surface'+(evidence?' diagram-surface--graph':'')+'">'
+    +'<button type="button" class="mermaid-trigger" data-mermaid-open="'+diagram.id+'" aria-label="Enlarge diagram: '+escapeHtml(diagram.title)+'" aria-describedby="description-'+diagram.id+'">'
+    +'<img src="'+diagram.src+'" alt="" width="'+Math.ceil(width)+'" height="'+Math.ceil(height)+'" style="--diagram-natural-width:'+width+'px;aspect-ratio:'+width+' / '+height+'" loading="lazy" decoding="async"></button>';
+  if(evidence) html += '<button type="button" class="diagram-corner" data-case-graph="'+graph+'" data-graph-title="'+escapeHtml(evidence.title)+'" aria-haspopup="dialog" aria-label="Quest graph: '+escapeHtml(evidence.title)+'">Quest graph <span aria-hidden="true">&#8599;</span></button>';
+  html += '</div><p class="diagram-description" id="description-'+diagram.id+'">'+escapeHtml(diagram.alt)+'</p>'
+    +(diagram.caption ? '<p class="graph-caption">'+escapeHtml(diagram.caption)+'</p>' : '')
+    +(evidence?.caption ? '<p class="graph-caption">'+escapeHtml(evidence.caption)+'</p>' : '');
+  return html+'</figure>';
+}
+
+function mediaPath(value) {
+  // Optional assets in the local preview are confined to the assets directory.
+  return typeof value === "string" && /^assets\/(?:[a-z\d_-]+\/)*[a-z\d_.-]+\.[a-z\d]+$/i.test(value) ? value : "";
+}
+
+function mediaCredit(credit) {
+  const link = typeof credit.url === "string" && /^https:\/\//i.test(credit.url)
+    ? ` <a href="${escapeHtml(credit.url)}" rel="noreferrer">${escapeHtml(credit.url)}</a>` : "";
+  return `<p class="media-credit">${escapeHtml(credit.text)}${link}</p>`;
+}
+
+function mediaContent(entry, index) {
+  const mediaSource = mediaPath(entry.src);
+  const src = mediaSource.endsWith("-nodes.svg") ? mediaSource + "?v=palette21" : mediaSource;
+  const poster = mediaPath(entry.poster);
+  const caption = typeof entry.caption === "string" ? entry.caption.trim() : "";
+  const videoLabel = typeof entry.label === "string" && entry.label.trim() || caption || "Gameplay video";
+  const alt = typeof entry.alt === "string" ? entry.alt.trim() : "";
+  let content = "";
+  if (entry.kind === "image" && src && alt) {
+    content = `<button class="media-image" type="button" data-lightbox="${index}" aria-label="Enlarge image: ${escapeHtml(alt)}">
+      <img src="${src}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async"></button>`;
+  }
+  if (entry.kind === "avif" && src && poster && alt) {
+    content = '<button class="gameplay-surface" type="button" aria-pressed="false" aria-label="Gameplay animation: '+escapeHtml(videoLabel)+'" data-clip="'+src+'" data-poster="'+poster+'">'
+      + '<img class="gameplay-preview" src="'+poster+'" width="800" height="450" alt="'+escapeHtml(alt)+'" loading="lazy" decoding="async">'
+      + '<span class="surface-control" aria-hidden="true">▶</span></button>';
+  }
+  if (entry.kind === "video" && src) {
+    const track = mediaPath(entry.captions);
+    content = `<video controls playsinline preload="none" aria-label="${escapeHtml(videoLabel)}"${poster ? ` poster="${poster}"` : ""}>
+      <source src="${src}">${track ? `<track kind="captions" srclang="en" label="English" src="${track}">` : ""}</video>`;
+  }
+  if (entry.kind === "youtube" && /^[\w-]{11}$/.test(entry.videoId)) {
+    const posterSrc = poster || "assets/" + (entry.artwork || project.art) + ".webp";
+    content = `<div class="youtube-frame">
+      <button class="youtube-poster" type="button" data-video="${index}" aria-label="Play video: ${escapeHtml(videoLabel)}">
+        <img src="${posterSrc}" alt="" loading="lazy" decoding="async">
+        <span class="youtube-play" aria-hidden="true">▶</span>
+      </button>
+    </div>`;
+  }
+  const credit = content && entry.credit ? mediaCredit(entry.credit) : "";
+  return content ? `<figure class="media-figure${entry.presentation === "original" ? " media-figure--original" : ""}">${content}${caption || credit ? `<figcaption>${escapeHtml(caption)}${credit}</figcaption>` : ""}</figure>` : "";
+}
+
+function mediaDialog() {
+  return `<dialog class="media-dialog media-dialog--fullscreen" aria-label="Expanded media">
+    <div class="lightbox-toolbar">
+      <div class="lightbox-controls" role="group" aria-label="Zoom">
+        <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+        <button type="button" data-zoom="reset" aria-label="Reset zoom"><output aria-live="polite">100%</output></button>
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      </div>
+      <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+    </div>
+    <div class="lightbox-viewport" tabindex="0" role="region" aria-label="Media viewport. Scroll to pan when zoomed.">
+      <figure class="lightbox-image"><img alt=""><figcaption></figcaption></figure>
+    </div>
+  </dialog>`;
+}
+
+function projectPager(item) {
+  const others = [...projects].reverse().filter(p => p !== item);
+  return `<nav class="project-pager" aria-label="Other projects">${others.map(p =>
+    `<a href="${caseUrl(p)}"><div><span class="eyebrow">${escapeHtml(p.character)}</span><strong>${escapeHtml(caseStudies[p.id].title)}</strong></div></a>`).join("")}</nav>`;
+}
+
+function fieldBlock(block) {
+  if (block.kind === "text") return `<p>${escapeHtml(block.text)}</p>`;
+  if (block.kind === "list") return `<ul class="field-list">${block.items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+  if (block.kind === "credit") return mediaCredit(block.credit);
+  if (block.kind === "heading") {
+    const tag = block.level === 4 ? "h4" : "h3";
+    const anchor = block.anchor ? ` id="${escapeHtml(block.anchor)}"` : "";
+    return `<${tag}${anchor}>${escapeHtml(block.text)}</${tag}>`;
+  }
+  if (block.kind === "timeline") return `<ul class="project-timeline">${block.entries.map(([date, note]) =>
+    `<li><strong>${escapeHtml(date)}</strong> ${escapeHtml(note)}</li>`).join("")}</ul>`;
+  if (block.kind === "metrics") return `<dl class="community-metrics">${block.entries.map(([value, label]) =>
+    `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
+    <p class="community-caption">${escapeHtml(block.caption)}</p>`;
+  if (block.kind === "quote") return `<figure class="community-quote">
+    <blockquote><p>${escapeHtml(block.text)}</p></blockquote>
+    <figcaption>${escapeHtml(block.attribution)}</figcaption>
+  </figure>`;
+  if (block.kind === "mermaid") {
+    const diagram = diagramsById.get(block.diagram);
+    if (!block.collapsed || !diagram) return diagramFigure(diagram);
+    return `<details class="diagram-disclosure">
+      <summary>${escapeHtml(diagram.title)}<span class="case-topic-toggle" aria-hidden="true"></span></summary>
+      ${diagramFigure(diagram, false)}
+    </details>`;
+  }
+  if (block.kind === "quest-graph") return questGraphs.filter(graph => graph.id === block.graph ||
+    (graph.parent === block.graph && !graphPlacements.has(graph.id))).map(graph => `
+    <figure class="graph-entry">
+      <figcaption>${escapeHtml(graph.title)}</figcaption>
+      ${graph.caption ? `<p>${escapeHtml(graph.caption)}</p>` : ""}
+      <button type="button" class="text-link graph-expand" data-quest-graph="${escapeHtml(graph.id)}"
+        aria-label="Open quest graph: ${escapeHtml(graph.title)}">Open quest graph ${arrow}</button>
+    </figure>`).join("");
+  return mediaContent(block, mediaEntries.indexOf(block));
+}
+
+function fieldMaterial(blocks) {
+  return blocks.map(fieldBlock).join("");
+}
+
+function chapterNumber(index) {
+  return String(index + 1).padStart(2, "0");
+}
+
+const proseKinds = new Set(["text", "heading", "timeline", "metrics", "quote", "credit", "list"]);
+
+function chapterPair(entries, title) {
+  const prose = fieldMaterial(entries.filter(block => proseKinds.has(block.kind)));
+  const media = fieldMaterial(entries.filter(block => !proseKinds.has(block.kind) && block.kind !== "technical-quest-graph"));
+  const technicalGraphs = entries.filter(block => block.kind === "technical-quest-graph").map(block => {
+    if (!/^[a-z0-9-]+$/.test(block.graph)) return "";
+    return `<details class="technical-graph-disclosure" data-technical-graph="${block.graph}">
+      <summary>${escapeHtml(block.title)}<span class="case-topic-toggle" aria-hidden="true"></span></summary>
+      <p class="technical-graph-intro">${escapeHtml(block.caption)}</p>
+      <p class="technical-graph-status" role="status">Loading quest graph…</p>
+      <div data-technical-graph-host></div>
+    </details>`;
+  }).join("");
+  return `<div class="field-blocks field-split">
+    <div class="field-copy">${prose}</div>
+    ${media ? `<div class="field-section-media" role="group" aria-label="${escapeHtml(title)} media">${media}</div>` : ""}
+  </div>${technicalGraphs}`;
+}
+
+function accordionControls(label) {
+  return `<div class="case-topic-controls" role="group" aria-label="${escapeHtml(label)}">
+    <button type="button" class="text-link" data-topics="expand">Expand all</button>
+    <button type="button" class="text-link" data-topics="collapse">Collapse all</button>
+  </div>`;
+}
+
+function fieldChapter({id, title, openTopics = false}) {
+  const introduction = [];
+  const topics = [];
+  let entries = introduction;
+  for (const block of fieldBlocks[id] || []) {
+    if (block.kind === "heading" && block.level !== 4) {
+      entries = [];
+      topics.push({heading: block, entries});
+    } else entries.push(block);
+  }
+  const heading = `<h2 id="${id}-title"><span class="chapter-title">${title}</span></h2>`;
+  return `<section class="case-section field-section" id="${id}" aria-labelledby="${id}-title" tabindex="-1">
+    <header class="case-chapter-head">${heading}${accordionControls("Subsection controls for " + title)}</header>
+    ${chapterPair(introduction, title)}
+    ${topics.map(({heading, entries}) => `<details class="case-topic"${openTopics ? " open" : ""}${heading.anchor ? ` id="${escapeHtml(heading.anchor)}"` : ""}>
+      <summary><h3>${escapeHtml(heading.text)}</h3><span class="case-topic-toggle" aria-hidden="true"></span></summary>
+      ${chapterPair(entries, heading.text)}
+    </details>`).join("")}
+  </section>`;
+}
+
+function detailedOverview(overview) {
+  return `<div><dt>Role</dt><dd>${escapeHtml(overview.role)}</dd></div>
+    <div><dt>Team size</dt><dd>${escapeHtml(overview.teamSize)}</dd></div>
+    <div><dt>Responsibilities</dt><dd>
+      ${overview.responsibilities.map(({name, duties}) => `<div class="project-credit"><strong>${escapeHtml(name)}</strong>
+        <ul>${duties.map(duty => `<li>${escapeHtml(duty)}</li>`).join("")}</ul></div>`).join("")}
+    </dd></div>
+    <div><dt>Tools</dt><dd>${escapeHtml(overview.tools)}</dd></div>
+    ${overview.milestones.map(([label, date]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(date)}</dd></div>`).join("")}${overview.status ? `
+    <div><dt>Project status</dt><dd>${escapeHtml(overview.status)}</dd></div>` : ""}`;
+}
+
+function fieldCaseStudy(item) {
+  const overview = fieldBlocks["project-overview"] || [];
+  const overviewProse = fieldMaterial(overview.filter(block => block.kind === "text"));
+  const overviewMedia = fieldMaterial(overview.filter(block => block.kind !== "text"));
+  return `<main id="main" tabindex="-1" class="shell case-study field-case"${item.editorial ? ' data-project="' + item.id + '"' : ""}>
+    <a class="back-link" href="?"><span aria-hidden="true">←</span> All work</a>
+    <div class="case-reading">
+    <section class="field-overview field-split" id="project-overview" aria-labelledby="overview-title" tabindex="-1">
+      <div class="field-overview-copy">
+        <header class="case-intro">
+          <p class="eyebrow">Cyberpunk 2077 <span aria-hidden="true">/</span> ${item.editorial?.category ?? item.type}</p>
+          <h1>${item.character}</h1>
+          <p class="hero-lead">${item.pitch}</p>
+          <div class="quest-list">
+            <span class="eyebrow">${item.editorial && activeQuests.length === 1 ? "Quest" : "Quests"}</span>
+            <ul>${activeQuests.map(quest => `<li>${escapeHtml(quest.title)}</li>`).join("")}</ul>
+          </div>
+        </header>
+        <h2 id="overview-title">Project overview</h2>
+        <dl class="field-facts">
+          ${detailedOverview(item.editorial.overview)}
+          ${item.editorial.overview.status ? "" : `<div><dt>Project status</dt><dd>${item.status}</dd></div>`}
+          ${item.release ? `<div><dt>Nexus Mods link</dt><dd><a href="${item.release}" rel="noreferrer">View on Nexus Mods ${arrow}</a></dd></div>` : ""}
+        </dl>
+        ${overviewProse}
+      </div>
+      <div class="field-overview-media">
+        ${overviewMedia}
+        <button class="media-image cover-lightbox" type="button" data-cover-lightbox aria-label="Enlarge cover artwork: ${item.character}">
+          ${image(item, "case-cover", true)}
+        </button>
+      </div>
+    </section>
+    ${accordionControls("Subsection controls for the whole project")}
+    ${fieldChapters.map(fieldChapter).join("")}
+    ${projectPager(item)}
+    </div>
+    ${mediaDialog()}
+  </main>`;
+}
+
+const views = {home: portfolioHome, about: portfolioAbout, case: () => portfolioCase(project)};
+document.getElementById("portfolio").innerHTML = header() + views[view]() + footer();
+if (questGraphs.length) mountQuestGraphExplorer(questGraphs);
+if (conceptualDiagrams.length) mountQuestGraphExplorer(conceptualDiagrams, {conceptual: true});
+
+for (const button of document.querySelectorAll("[data-clip]")) {
+  button.addEventListener("click", () => {
+    const playing = button.getAttribute("aria-pressed") !== "true";
+    button.querySelector("img").src = playing ? button.dataset.clip : button.dataset.poster;
+    button.setAttribute("aria-pressed", String(playing));
+    button.querySelector(".surface-control").textContent = playing ? "❚❚" : "▶";
+  });
+}
+
+const technicalGraphAssets = new Map();
+
+function loadTechnicalGraphAsset(url, stylesheet = false) {
+  if (!technicalGraphAssets.has(url)) {
+    const loading = new Promise((resolve, reject) => {
+      const asset = document.createElement(stylesheet ? "link" : "script");
+      asset.onload = resolve;
+      asset.onerror = () => {
+        asset.remove();
+        reject(new Error("Could not load " + url));
+      };
+      if (stylesheet) {
+        asset.rel = "stylesheet";
+        asset.href = url;
+      } else asset.src = url;
+      document.head.append(asset);
+    }).catch(error => {
+      technicalGraphAssets.delete(url);
+      throw error;
+    });
+    technicalGraphAssets.set(url, loading);
+  }
+  return technicalGraphAssets.get(url);
+}
+
+for (const disclosure of document.querySelectorAll("[data-technical-graph]")) {
+  const host = disclosure.querySelector("[data-technical-graph-host]");
+  const status = disclosure.querySelector(".technical-graph-status");
+  let pending = false;
+  disclosure.addEventListener("toggle", async () => {
+    if (!disclosure.open || pending || host.dataset.ready) return;
+    pending = true;
+    status.textContent = "Loading quest graph…";
+    const graph = disclosure.dataset.technicalGraph;
+    try {
+      await Promise.all([
+        loadTechnicalGraphAsset("technical-quest-graph.css?v=light-viewer", true),
+        loadTechnicalGraphAsset("technical-quest-graph.js?v=motion19"),
+        loadTechnicalGraphAsset("assets/quest-graphs/" + graph + ".js"),
+      ]);
+      if (disclosure.open) {
+        window.mountTechnicalQuestGraph(host, window.fieldNotesQuestGraphs[graph]);
+        status.remove();
+        host.dataset.ready = "true";
+      }
+    } catch {
+      host.replaceChildren();
+      status.textContent = "The quest graph could not be loaded. Close and reopen to retry.";
+    } finally {
+      pending = false;
+    }
+  });
+}
+
+const title = (project ? caseStudies[project.id].title + " / " + project.character : null) || (view === "work" ? "Projects" : view === "about" ? "About" : "");
+const description = (project ? caseStudies[project.id].summary : null) || (view === "work" ?
+  "Quest design and implementation case studies for three independent Cyberpunk 2077 projects." :
+  view === "about" ? "Robert Mincef's quest design, implementation and collaboration credits." :
+  document.querySelector('meta[name="description"]').content);
+if (title) document.title = title + " | Robert Mincef";
+document.querySelector('meta[name="description"]').content = description;
+document.querySelector('meta[property="og:title"]').content = document.title;
+document.querySelector('meta[property="og:description"]').content = description;
+const socialMedia = caseStudies[project?.id || "pandoras-box"];
+const publicIndex = /^https:\/\//i.test(portfolioConfig.publicIndex) ? portfolioConfig.publicIndex : location.href;
+document.querySelector('meta[property="og:image"]').content = new URL(socialMedia.image, publicIndex).href;
+document.querySelector('meta[property="og:image:alt"]').content = socialMedia.alt;
+
+const dialog = document.querySelector(".media-dialog");
+if (dialog) {
+  const imageFrame = dialog.querySelector(".lightbox-image");
+  const imageNode = imageFrame.querySelector("img");
+  const viewport = dialog.querySelector(".lightbox-viewport");
+  const zoomLabel = dialog.querySelector("output");
+  let zoom = 1;
+
+  function setZoom(value) {
+    zoom = Math.max(1, Math.min(4, value));
+    viewport.style.setProperty("--lightbox-zoom", zoom);
+    zoomLabel.value = Math.round(zoom * 100) + "%";
+    dialog.querySelector('[data-zoom="out"]').disabled = zoom === 1;
+    dialog.querySelector('[data-zoom="in"]').disabled = zoom === 4;
+  }
+
+  for (const control of dialog.querySelectorAll("[data-zoom]")) {
+    control.addEventListener("click", () => {
+      const left = (viewport.scrollLeft + viewport.clientWidth / 2) / zoom;
+      const top = (viewport.scrollTop + viewport.clientHeight / 2) / zoom;
+      const command = control.dataset.zoom;
+      setZoom(command === "reset" ? 1 : zoom + (command === "in" ? 0.5 : -0.5));
+      viewport.scrollTo(left * zoom - viewport.clientWidth / 2, top * zoom - viewport.clientHeight / 2);
+    });
+  }
+
+  function openLightbox(trigger) {
+    setZoom(1);
+    dialog.showModal();
+    viewport.scrollTo(0, 0);
+    dialog.addEventListener("close", () => {
+      imageNode.removeAttribute("src");
+      trigger.focus({preventScroll: true});
+    }, {once: true});
+  }
+
+  for (const button of document.querySelectorAll("[data-lightbox], [data-cover-lightbox]")) {
+    button.addEventListener("click", () => {
+      const entry = mediaEntries[Number(button.dataset.lightbox)];
+      imageNode.src = button.querySelector("img").src;
+      imageNode.alt = entry?.alt || project.character + " cover artwork";
+      const caption = imageFrame.querySelector("figcaption");
+      caption.textContent = entry?.caption || imageNode.alt;
+      if (entry?.credit) caption.insertAdjacentHTML("beforeend", mediaCredit(entry.credit));
+      openLightbox(button);
+      window.expandPortfolioMedia?.(button.querySelector("img"), imageNode, viewport);
+    });
+  }
+
+}
+
+const videoTriggers = new WeakMap();
+for (const button of document.querySelectorAll("[data-video]")) {
+  button.addEventListener("click", () => {
+    const entry = mediaEntries[Number(button.dataset.video)];
+    const player = document.createElement("iframe");
+    const playback = new URLSearchParams({autoplay: "1", playsinline: "1"});
+    if (Number.isInteger(entry.start) && entry.start > 0) playback.set("start", entry.start);
+    player.src = "https://www.youtube-nocookie.com/embed/" + entry.videoId + "?" + playback;
+    player.title = entry.label || entry.caption || "Gameplay video";
+    player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    player.allowFullscreen = true;
+    player.referrerPolicy = "strict-origin-when-cross-origin";
+    videoTriggers.set(player, button);
+    button.replaceWith(player);
+    player.focus({preventScroll: true});
+  });
+}
+
+const topics = [...document.querySelectorAll(".case-topic")];
+const graphDisclosures = ".technical-graph-disclosure, .diagram-disclosure";
+const accordionGroups = [...document.querySelectorAll(".case-topic-controls")].map(group => {
+  const section = group.closest(".field-section");
+  return {
+    topics: section?.querySelectorAll(".case-topic") || topics,
+    graphs: (section || document).querySelectorAll(graphDisclosures),
+    expand: group.querySelector('[data-topics="expand"]'),
+    collapse: group.querySelector('[data-topics="collapse"]'),
+  };
+});
+
+function syncAccordionControls() {
+  for (const group of accordionGroups) {
+    const count = Array.from(group.topics).filter(topic => topic.open).length;
+    group.expand.setAttribute("aria-disabled", String(count === group.topics.length));
+    const graphOpen = Array.from(group.graphs).some(graph => graph.open);
+    group.collapse.setAttribute("aria-disabled", String(count === 0 && !graphOpen));
+  }
+}
+
+for (const group of accordionGroups) {
+  for (const [button, open] of [[group.expand, true], [group.collapse, false]]) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-disabled") === "true") return;
+      for (const topic of group.topics) topic.open = open;
+      if (!open) for (const graph of group.graphs) graph.open = false;
+      syncAccordionControls();
+    });
+  }
+}
+
+for (const topic of topics) {
+  topic.addEventListener("toggle", () => {
+    syncAccordionControls();
+    if (topic.open) return;
+    for (const player of topic.querySelectorAll("video")) player.pause();
+    for (const player of topic.querySelectorAll("iframe")) {
+      const button = videoTriggers.get(player);
+      if (button) player.replaceWith(button);
+    }
+  });
+}
+for (const graph of document.querySelectorAll(graphDisclosures)) graph.addEventListener("toggle", syncAccordionControls);
+syncAccordionControls();
+
+function revealLinkedSection() {
+  const hash = location.hash.slice(1);
+  if (!hash) return;
+  const aliases = {
+    "decision-section": "responsibilities",
+    "guidance": "responsibilities",
+    "dependencies": "quest-running-on-empty",
+    "braindance": "quest-running-on-empty",
+    "creative-intent": "project-overview",
+    "narrative-design": project?.id === "pandoras-box" ? "lab" : "design-sample"
+  };
+  const section = document.getElementById(hash) || document.getElementById(aliases[hash] || "");
+  if (!section || !section.closest("main")) return;
+  if (section.tagName === "DETAILS") section.open = true;
+  for (let parent = section.parentElement; parent; parent = parent.parentElement) {
+    if (parent.tagName === "DETAILS") parent.open = true;
+  }
+  requestAnimationFrame(() => section.scrollIntoView());
+}
+
+revealLinkedSection();
+window.addEventListener("hashchange", revealLinkedSection);

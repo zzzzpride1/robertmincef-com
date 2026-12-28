@@ -1,0 +1,70 @@
+{
+  "robert": {
+    "paper": "#171817",
+    "panel": "#222320",
+    "raised": "#2C2E29",
+    "ink": "#F3EEE6",
+    "muted": "#C0C1B8",
+    "accent": "#DCCBAC",
+    "secondaryAccent": "#B6BFB8",
+    "line": "#747970",
+    "edge": "#999F92",
+    "selected": "#3B3932",
+    "id": "Graphite & Linen",
+    "wada": [
+      69,
+      11
+    ]
+  },
+  "morgan": {
+    "paper": "#181B17",
+    "panel": "#222820",
+    "raised": "#2B3429",
+    "ink": "#F2EDDF",
+    "muted": "#BEC3B5",
+    "accent": "#E4B77F",
+    "secondaryAccent": "#B5C39F",
+    "line": "#747C65",
+    "edge": "#A0A78B",
+    "selected": "#413624",
+    "id": "Field Graphite",
+    "wada": [
+      229,
+      66
+    ]
+  },
+  "david": {
+    "paper": "#151C19",
+    "panel": "#1D2A24",
+    "raised": "#283930",
+    "ink": "#F1F1E6",
+    "muted": "#BCCBBE",
+    "accent": "#BED995",
+    "secondaryAccent": "#DBA3A6",
+    "line": "#748575",
+    "edge": "#A2B39C",
+    "selected": "#37442A",
+    "id": "Afterimage Green",
+    "wada": [
+      276,
+      202
+    ]
+  },
+  "alt": {
+    "paper": "#1A1721",
+    "panel": "#241F2E",
+    "raised": "#30293D",
+    "ink": "#F2EDF5",
+    "muted": "#C7BFD2",
+    "accent": "#D3B7E9",
+    "secondaryAccent": "#D09AB4",
+    "line": "#7F718A",
+    "edge": "#AA9BB9",
+    "selected": "#41304B",
+    "id": "Signal Violet",
+    "wada": [
+      331,
+      307
+    ]
+  }
+}

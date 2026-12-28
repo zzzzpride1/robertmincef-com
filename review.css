@@ -1,0 +1,133 @@
+
+:root {
+  color-scheme:dark;
+  --paper:#1a1b1e;--ink:#f2eee8;--secondary:#c2bdb6;--accent:#e5bc86;--accent-text:#e5bc86;
+  --selected-bg:#8b552f;--rule:#3a3b40;--panel:#242629;
+  --page:1240px;--gutter:clamp(20px,4vw,48px);--gap:clamp(22px,4.4vw,60px);
+  --body:"Segoe UI",Roboto,Arial,sans-serif;--display:var(--body);--serif-weight:650;
+}
+body {font-size:1rem;line-height:1.55;}
+.site-header {border:0;}
+.mast {min-height:78px;}
+.brand {font-size:1rem;font-weight:680;letter-spacing:0;}
+.primary {gap:clamp(17px,3vw,34px);}
+.primary a {display:inline-flex;align-items:center;min-height:44px;}
+.primary a[aria-current] {text-decoration-color:var(--accent);text-underline-offset:.35em;}
+a:focus-visible,button:focus-visible,summary:focus-visible {outline-offset:3px;}
+.site-footer {margin-top:clamp(38px,6vw,78px);font-size:.875rem;}
+.site-footer p span {margin-top:3px;}
+.intro {padding-block:clamp(38px,5.3vw,72px) clamp(30px,4.2vw,55px);}
+.intro h1 {font-size:clamp(2rem,4.3vw,3.55rem);line-height:1.06;font-weight:660;letter-spacing:-.043em;}
+.intro p {color:var(--secondary);margin-top:11px;}
+.intro .professional-title {font-size:clamp(1.05rem,2vw,1.3rem);color:var(--ink);font-weight:550;margin-top:8px;}
+.intro.compact {padding-block:clamp(29px,5vw,56px) 25px;}
+.work-shelf h2 {font-size:1.15rem;letter-spacing:-.012em;margin-bottom:20px;}
+.project-index .work-shelf h2 {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;}
+.work-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(17px,3.2vw,40px);}
+.work-card {min-width:0;}
+.work-card a {display:block;}
+.work-image {background:var(--panel);overflow:hidden;}
+.work-image img {aspect-ratio:1.47;width:100%;height:auto;object-fit:cover;display:block;}
+.work-card a:hover h3 {color:var(--accent-text);}
+.work-description {padding-top:13px;}
+.work-character {color:var(--secondary);font-size:.9rem;}
+.work-description h3 {font-size:clamp(1.13rem,2.1vw,1.45rem);margin-block:4px 5px;line-height:1.15;letter-spacing:-.023em;text-wrap:pretty;}
+.work-role {font-size:.89rem;color:var(--secondary);}
+.work-role span {margin-inline:2px;}
+.projects-home {padding-bottom:clamp(30px,5vw,64px);}
+.project-index {padding-top:8px;}
+.about-portfolio {padding-bottom:25px;}
+.about-columns {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:var(--gap);align-items:start;}
+.about-copy {max-width:62ch;}
+.about-copy p+p {margin-top:14px;}
+.about-copy a,.project-links a,.released-quests a,.back-to-projects {text-decoration:underline;text-underline-offset:.22em;color:var(--accent-text);}
+.about-aside {border-left:1px solid var(--rule);padding-inline-start:clamp(17px,3vw,34px);}
+.about-aside h2 {font-size:1.12rem;margin:0 0 8px;}
+.about-aside p {color:var(--secondary);max-width:38ch;}
+.about-aside p+h2 {margin-top:21px;}
+.work-project {padding-top:13px;}
+.back-to-projects {display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;margin-bottom:clamp(9px,2.2vw,24px);}
+.project-spread {display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);
+ grid-template-areas:"intro media" "ownership media";grid-template-rows:auto 1fr;gap:12px var(--gap);align-items:start;}
+.project-lead{grid-area:intro;min-width:0;}
+.project-ownership{grid-area:ownership;min-width:0;}
+.project-screening{grid-area:media;min-width:0;}
+.project-character {font-size:.92rem;color:var(--secondary);margin-bottom:6px;}
+.project-lead h1 {font-size:clamp(1.87rem,3.2vw,2.65rem);letter-spacing:-.036em;line-height:1.09;font-weight:670;text-wrap:pretty;}
+.project-premise {color:var(--secondary);max-width:46ch;margin-top:14px;}
+.project-details {margin-top:20px;}
+.project-details>div {display:grid;grid-template-columns:4.7em minmax(0,1fr);gap:6px 12px;font-size:.94rem;}
+.project-details dt {font-weight:650;}
+.project-details dd {color:var(--secondary);}
+.project-links {display:flex;flex-wrap:wrap;gap:1px 17px;margin-top:10px;font-size:.94rem;}
+.project-links a {min-height:40px;display:inline-flex;align-items:center;}
+.project-ownership h2,.implementation h2,.supplemental h2 {font-size:1.16rem;font-weight:650;letter-spacing:-.016em;line-height:1.25;}
+.project-ownership h2{margin:11px 0 8px;}
+.project-ownership h2:not(:first-child){margin-top:24px;}
+.released-quests,.role-list {margin:0;padding-left:1.08rem;}
+.released-quests li+li,.role-list li+li {margin-top:7px;}
+.released-quests span {margin-left:6px;color:var(--secondary);font-size:.9em;}
+.role-list {color:var(--secondary);max-width:50ch;}
+.role-list strong,.collaboration dt {color:var(--ink);font-weight:630;}
+.collaboration div+div {margin-top:10px;}
+.collaboration dd {color:var(--secondary);}
+.media-item,.media-pair {min-width:0;}
+.media-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;}
+.project-still {margin-top:22px;}
+.project-still img{width:100%;height:auto;}
+.project-still figcaption,.media-figure figcaption {color:var(--secondary);font-size:.88rem;margin-top:8px;}
+.media-figure .gameplay-preview {object-fit:cover;}
+.media-image {cursor:zoom-in;}
+.media-figure .youtube-fallback {margin-top:1px;}
+.youtube-poster {position:relative;}
+.youtube-poster img {object-fit:cover;}
+.youtube-play {background:#151516e5;color:#fff;box-shadow:none;}
+.gameplay-preview-toggle {background:none;border:0;padding-block:6px;min-height:42px;cursor:pointer;line-height:1.25;}
+.project-screening>.media-item .gameplay-preview-toggle {font-size:1rem;}
+.media-pair .gameplay-preview-toggle,.media-pair .youtube-fallback {font-size:.9rem;}
+.implementation {padding-top:clamp(28px,5vw,65px);}
+.implementation h2,.supplemental h2 {font-size:clamp(1.25rem,2vw,1.6rem);margin-bottom:12px;}
+.implementation-entry {margin:0;border-top:1px solid var(--rule);}
+.implementation-entry:last-child {border-bottom:1px solid var(--rule);}
+.implementation-entry>summary {display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:12px 0;cursor:pointer;list-style:none;font-weight:610;}
+.implementation-entry>summary::-webkit-details-marker {display:none;}
+.implementation-entry>summary:hover {color:var(--accent-text);}
+.implementation-body {padding:2px 0 25px;}
+.implementation-body>p {max-width:69ch;color:var(--secondary);margin:0 0 12px;}
+.implementation-body .field-split:has(> .field-copy:empty):not(:has(.field-section-media)) {display:none;}
+.implementation-media {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;}
+.implementation-media .quest-figure {margin:0;background:var(--panel);padding:clamp(12px,2.5vw,24px);}
+.implementation-media .quest-figure figcaption {font-size:1.05rem;line-height:1.25;}
+.mermaid-trigger,.diagram-explorer .graph-port {background:#f4f3ef;}
+.technical-graph-disclosure {color:var(--ink);background:var(--panel);}
+.supplemental {margin-top:28px;max-width:680px;}
+.work-project :is(section[id],div[id],details[id],h2[id]){scroll-margin-top:14px;}
+.project-pager {margin-top:clamp(24px,5vw,52px);}
+.project-pager .eyebrow {color:var(--secondary);font-size:.84rem;text-transform:none;letter-spacing:0;}
+.project-pager a:hover strong {color:var(--accent-text);}
+@media(max-width:850px) {
+ .project-spread {grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "media" "ownership";gap:22px;}
+ .project-ownership h2:first-child {margin-top:0;}
+ .about-columns {grid-template-columns:minmax(0,1fr);}
+ .about-aside {border-left:0;border-top:1px solid var(--rule);padding:20px 0 0;}
+}
+@media(max-width:620px) {
+ .mast {min-height:61px;}
+ .work-grid {grid-template-columns:minmax(0,1fr);gap:34px;}
+ .work-image img {aspect-ratio:1.56;}
+ .intro {padding-block:34px 32px;}
+ .project-lead h1 {font-size:2rem;}
+}
+@media(max-width:430px) {
+ .media-pair,.implementation-media {grid-template-columns:minmax(0,1fr);}
+ .project-pager {grid-template-columns:minmax(0,1fr);}
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {scroll-behavior:auto !important;animation-duration:.01ms !important;transition-duration:.01ms !important;}
+}
+
+.project-screening .media-item:first-child .youtube-poster img{aspect-ratio:16/9;}
+
+/* Keep the original cover typography visible in the existing card grid. */
+.work-image img {object-fit:contain;background:#111214;}
+.about-aside .contact-links {align-items:flex-start;}

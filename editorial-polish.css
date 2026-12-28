@@ -1,0 +1,56 @@
+
+/* Read diagrams at their authored type size instead of fitting every image into a fixed height. */
+.case-study .mermaid-figure {
+  background:var(--panel); padding:clamp(7px,1vw,14px) 0;
+  display:flex; flex-direction:column; align-items:stretch; min-width:0;
+}
+.case-study .mermaid-figure figcaption {
+  text-align:center; text-wrap:balance; margin:4px 12px 0; min-height:2.55em;
+  display:grid; place-items:center;
+}
+.case-study .mermaid-trigger {
+  padding:4px 0 8px; justify-content:center; min-width:0; align-items:flex-start;
+}
+.case-study .mermaid-trigger img {
+  display:block; width:min(100%,var(--diagram-natural-width, 320px)); height:auto; max-height:none;
+  object-fit:contain; object-position:center; background:transparent;
+}
+.case-study #security > .case-chapter-evidence > .mermaid-figure {
+  display:flex; padding:clamp(7px,1vw,14px) 0; width:100%; max-width:none;
+}
+.case-study #security > .case-chapter-evidence > .mermaid-figure .mermaid-trigger { display:flex; }
+.case-study #release-history .case-chapter-evidence { max-width:none; align-items:stretch; }
+.case-study #progression .case-chapter-lead { max-width:440px; justify-self:center; width:100%; }
+.case-chapter--dependency .case-chapter-lead,.case-chapter-evidence:has(>.case-comparison) {
+  grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch;
+}
+.case-comparison { grid-template-rows:auto 1fr; }
+.case-study #challenges-iteration-results.case-chapter--equipment .case-chapter-main {
+  grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end;
+}
+.case-chapter--equipment .case-chapter-lead .media-figure { margin:0; }
+.case-chapter--equipment .case-chapter-lead img { aspect-ratio:16/9; width:100%; height:auto; object-fit:cover; }
+.case-chapter--arena .case-chapter-lead img { aspect-ratio:16/9; width:100%; height:auto; object-fit:cover; }
+.case-study .media-figure:has(img[src*="-nodes.svg"]) .media-image img { width:100%; aspect-ratio:auto; object-fit:contain; }
+.case-study :is(.youtube-fallback,.gameplay-preview-toggle,.case-graph-button) {
+  text-decoration:none; border-bottom:0; min-height:44px; margin-top:1px;
+}
+.case-study .youtube-fallback { display:inline-flex; align-items:center; gap:7px; }
+.case-study .youtube-fallback::after { content:"↗"; }
+.case-study .gameplay-preview-toggle::before { content:"▷"; margin-right:.45em; }
+.case-study .gameplay-preview-toggle[aria-pressed="true"]::before { content:"■"; }
+.case-study .case-graph-button:is(:hover,:focus-visible) { color:var(--ink); }
+.case-study :is(a,button):focus-visible { outline-offset:3px; }
+@media (max-width:1150px) and (min-width:781px) {
+  .case-chapter--dependency .case-chapter-main { grid-template-columns:1fr; }
+  .case-chapter--dependency .case-chapter-lead { max-width:730px; width:100%; }
+}
+@media (max-width:950px) {
+ .case-study #release-history .case-chapter-evidence:has(> :nth-child(3)) { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:780px) {
+ .case-study #challenges-iteration-results.case-chapter--equipment .case-chapter-main { grid-template-columns:minmax(0,1fr); align-items:start; }
+}
+@media (max-width:630px) {
+ .case-chapter-evidence:has(>.case-comparison),.case-chapter--dependency .case-chapter-lead { grid-template-columns:minmax(0,1fr); }
+}

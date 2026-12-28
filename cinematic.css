@@ -1,0 +1,67 @@
+/* The destination palette fills the canvas under both composited snapshots. */
+@media (prefers-reduced-motion: no-preference) {
+  html:active-view-transition-type(case-open, case-return, case-next, case-previous)::view-transition { background:var(--paper); }
+  html:active-view-transition-type(case-open, case-return, case-next, case-previous)::view-transition-group(root) {
+    animation-duration: 660ms;
+  }
+  html:active-view-transition-type(case-open, case-return, case-next, case-previous)::view-transition-old(root) {
+    mix-blend-mode: normal;
+    animation: 330ms 35ms ease-out both case-outgoing-dissolve;
+  }
+  html:active-view-transition-type(case-open, case-return, case-next, case-previous)::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: 550ms 95ms cubic-bezier(.22,.75,.22,1) both case-page-reveal;
+  }
+  html:active-view-transition-type(case-next)::view-transition-new(root) {
+    animation-name: case-page-from-right;
+  }
+  html:active-view-transition-type(case-previous)::view-transition-new(root) {
+    animation-name: case-page-from-left;
+  }
+  ::view-transition-group(project-art), ::view-transition-group(project-title) {
+    z-index: 1;
+    animation-duration: 660ms;
+    animation-timing-function: cubic-bezier(.23,.72,.19,1);
+  }
+  ::view-transition-group(project-title) { z-index: 2; }
+  ::view-transition-image-pair(project-art) { overflow: clip; }
+  ::view-transition-old(project-art), ::view-transition-new(project-art) {
+    object-fit: cover;
+    height: 100%;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(project-art) { animation: 460ms 175ms both case-outgoing-dissolve; }
+  ::view-transition-new(project-art) { animation: 410ms 160ms both case-art-reveal; }
+  ::view-transition-old(project-title), ::view-transition-new(project-title) { mix-blend-mode: normal; }
+  ::view-transition-old(project-title) { animation: 205ms 20ms both case-outgoing-dissolve; }
+  ::view-transition-new(project-title) { animation: 320ms 230ms both case-page-reveal; }
+  ::view-transition-group(project-premise), ::view-transition-group(project-details), ::view-transition-group(project-links) {
+    z-index: 1;
+    animation-duration: 660ms;
+  }
+  ::view-transition-new(project-premise) { animation: 335ms 170ms both case-intro-reveal; }
+  ::view-transition-new(project-details) { animation: 335ms 230ms both case-intro-reveal; }
+  ::view-transition-new(project-links) { animation: 335ms 290ms both case-intro-reveal; }
+  html:active-view-transition-type(case-return) .projects-home :is(.editorial-intro h1,.professional-title,.intro-note,.feature) {
+    animation: none;
+  }
+}
+@keyframes case-page-reveal { from { opacity:0 } to { opacity:1 } }
+@keyframes case-outgoing-dissolve { from { opacity:1 } to { opacity:0 } }
+@keyframes case-intro-reveal { from { opacity:0; transform:translateY(7px) } to { opacity:1; transform:none } }
+@keyframes case-art-reveal {
+  from { opacity:0; clip-path:inset(5% 2% 5% 2%); }
+  to { opacity:1; clip-path:inset(0); }
+}
+@keyframes case-page-from-right {
+  from { opacity:0; transform:translateX(1.7%); clip-path:inset(0 0 0 4%); }
+  to { opacity:1; transform:none; clip-path:inset(0); }
+}
+@keyframes case-page-from-left {
+  from { opacity:0; transform:translateX(-1.7%); clip-path:inset(0 4% 0 0); }
+  to { opacity:1; transform:none; clip-path:inset(0); }
+}
+@media (max-width:600px) {
+  @keyframes case-page-from-right { from { opacity:0; transform:translateX(9px); } to { opacity:1; transform:none; } }
+  @keyframes case-page-from-left { from { opacity:0; transform:translateX(-9px); } to { opacity:1; transform:none; } }
+}

@@ -1,0 +1,53 @@
+html[data-palette=robert]{--paper:#171817;--panel:#222320;--raised:#2C2E29;--ink:#F3EEE6;--secondary:#C0C1B8;--accent:#DCCBAC;--chart-secondary:#B6BFB8;--rule:#747970;--control-edge:#999F92;--selected-bg:#3B3932;--accent-text:var(--accent);--figure-border:var(--rule)}
+html[data-palette=morgan]{--paper:#181B17;--panel:#222820;--raised:#2B3429;--ink:#F2EDDF;--secondary:#BEC3B5;--accent:#E4B77F;--chart-secondary:#B5C39F;--rule:#747C65;--control-edge:#A0A78B;--selected-bg:#413624;--accent-text:var(--accent);--figure-border:var(--rule)}
+html[data-palette=david]{--paper:#151C19;--panel:#1D2A24;--raised:#283930;--ink:#F1F1E6;--secondary:#BCCBBE;--accent:#BED995;--chart-secondary:#DBA3A6;--rule:#748575;--control-edge:#A2B39C;--selected-bg:#37442A;--accent-text:var(--accent);--figure-border:var(--rule)}
+html[data-palette=alt]{--paper:#1A1721;--panel:#241F2E;--raised:#30293D;--ink:#F2EDF5;--secondary:#C7BFD2;--accent:#D3B7E9;--chart-secondary:#D09AB4;--rule:#7F718A;--control-edge:#AA9BB9;--selected-bg:#41304B;--accent-text:var(--accent);--figure-border:var(--rule)}
+
+/* Color direction: approved Wada-inspired palettes, layered over the shared typography, layout and motion. */
+html[data-palette], body { background:var(--paper); color:var(--ink); }
+.featured-project,.about-aside { background:var(--panel); }
+.featured-project { box-shadow:0 12px 30px color-mix(in srgb,var(--paper) 70%,transparent); }
+.feature-image,.work-card .work-image,.case-artwork :is(img,.youtube-frame) { background:var(--paper); }
+.case-study .case-opening,.case-study .project-lead { background:transparent; }
+.case-study #security > .case-chapter-evidence > .mermaid-figure,
+.case-study #evidence > .case-chapter-evidence > .media-figure:last-child { background:var(--panel); }
+.case-study .media-figure:has(img[src*="-nodes.svg"]) .media-image { background:var(--paper); border-color:transparent; }
+.case-graph-dialog,.diagram-explorer,.graph-explorer { background:var(--paper); color:var(--ink); }
+.diagram-explorer .graph-port { background:var(--paper); }
+.case-graph-dialog::backdrop,.media-dialog::backdrop,.graph-explorer::backdrop { background:color-mix(in srgb,var(--paper) 86%,black); }
+.case-study .mermaid-trigger:hover { outline:1px solid var(--control-edge); outline-offset:3px; }
+.case-graph-button,.case-graph-dialog-header button { border-color:var(--control-edge); }
+.youtube-poster > .youtube-play { color:var(--ink); background:var(--paper); }
+.youtube-poster:hover > .youtube-play,.youtube-poster:focus-visible > .youtube-play { color:var(--paper); background:var(--accent); }
+.graph-explorer :is(button,select),.graph-switch select { background:var(--panel); color:var(--ink); border-color:var(--control-edge); }
+.graph-explorer :is(button,select):hover { background:var(--raised); border-color:var(--accent); }
+.graph-explorer .graph-port { color:var(--ink); }
+.case-graph-dialog .technical-quest-graph {
+ --tqg-paper:var(--panel); --tqg-canvas:var(--paper); --tqg-card:var(--raised); --tqg-rule:var(--control-edge);
+ --tqg-ink:var(--ink); --tqg-muted:var(--secondary); --tqg-accent:var(--accent);
+ --tqg-shadow:0 2px 6px #0005,0 5px 16px #0005;
+ color-scheme:dark;
+}
+.case-graph-dialog .technical-quest-graph button:hover:not(:disabled),
+.case-graph-dialog .technical-quest-graph .tqg-search-result:is(:hover,:focus-visible) {
+ border-color:var(--accent); background:var(--selected-bg);
+}
+.case-graph-dialog .technical-quest-graph .tqg-search::placeholder { color:var(--secondary); opacity:1; }
+.case-graph-dialog .technical-quest-graph .tqg-viewport { background-image:radial-gradient(circle,color-mix(in srgb,var(--control-edge) 43%,var(--paper)) .8px,transparent 1.15px); }
+.case-graph-dialog .technical-quest-graph .tqg-edge { stroke:var(--control-edge); }
+.case-graph-dialog .technical-quest-graph .tqg-edge.is-related { stroke:var(--accent); }
+.case-graph-dialog .technical-quest-graph .tqg-connections marker path { fill:var(--control-edge); }
+.case-graph-dialog .technical-quest-graph .tqg-map-frame { fill:color-mix(in srgb,var(--accent) 15%,transparent); }
+.case-graph-dialog .technical-quest-graph .tqg-map-node { fill:var(--control-edge); }
+.case-graph-dialog .technical-quest-graph .tqg-map-node.is-selected { fill:var(--accent); }
+.case-graph-dialog .technical-quest-graph .tqg-node { border-color:var(--control-edge); --tqg-category:var(--chart-secondary) !important; }
+.case-graph-dialog .technical-quest-graph .tqg-node.is-selected { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent),var(--tqg-shadow); }
+.case-graph-dialog .technical-quest-graph .tqg-node.is-search-match { border-color:var(--chart-secondary); box-shadow:0 0 0 2px var(--chart-secondary),var(--tqg-shadow); }
+.case-graph-dialog .technical-quest-graph .tqg-node.is-search-dimmed { opacity:.62; }
+.case-graph-dialog .technical-quest-graph :is(.tqg-node-heading,.tqg-node-preview,.tqg-inspector-group,.tqg-inspector-sockets,.tqg-property-group,.tqg-property-row) { border-color:var(--rule); }
+.case-graph-dialog .technical-quest-graph .tqg-node-preview { background:var(--panel); }
+.case-graph-dialog .technical-quest-graph .tqg-socket-port { border-color:var(--control-edge); }
+.case-graph-dialog .technical-quest-graph .tqg-outputs .tqg-socket-port { background:var(--control-edge); }
+.case-graph-dialog .technical-quest-graph .tqg-property-group .tqg-properties { border-left-color:var(--rule); }
+
+
