@@ -26,7 +26,7 @@
       await Promise.all([
         loadTechnicalGraphAsset("technical-quest-graph.css?v=light-viewer", true),
         loadTechnicalGraphAsset("technical-quest-graph.js?v=motion19"),
-        loadTechnicalGraphAsset("assets/quest-graphs/" + id + ".js")
+        loadTechnicalGraphAsset("assets/quest-graphs/" + id + ".js" + (id === "morgan-blackhand" ? "?v=morgan-edit1" : ""))
       ]);
       if (!dialog.open || generation !== ticket) return;
       dispose = window.mountTechnicalQuestGraph(host, window.fieldNotesQuestGraphs[id]);

@@ -1,6 +1,6 @@
 // Populate the media src and optional caption fields when assets are ready.
 const morganBlackhand = {
-  "pitch": "V follows Dakota Smith's lead across the Badlands, Rancho Coronado and Dogtown to recover three weapons linked to Morgan Blackhand.",
+  "pitch": "V follows Dakota Smith's lead across the Badlands, Rancho Coronado and Dogtown to find three weapons linked to Morgan Blackhand.",
   "category": "Exploration quest",
   "overview": {
     "role": "Quest designer",
@@ -80,7 +80,7 @@ const morganBlackhand = {
     "narrative-design": [
       {
         "kind": "heading",
-        "text": "Dakota's lead and the recovery sites",
+        "text": "Dakota’s lead and the three locations",
         "level": 3
       },
       {
@@ -89,7 +89,7 @@ const morganBlackhand = {
       },
       {
         "kind": "text",
-        "text": "Dakota Smith sends V to investigate a border incident in the Badlands. The first recovery points to the next location."
+        "text": "Dakota Smith sends V to investigate a border incident in the Badlands. The first shard points toward Santo Domingo."
       },
       {
         "kind": "text",
@@ -98,7 +98,7 @@ const morganBlackhand = {
       {
         "kind": "mermaid",
         "diagram": "morgan-narrative-trail",
-        "title": "Clues along the recovery route",
+        "title": "Clues along Blackhand’s trail",
         "collapsed": true,
         "alt": "V follows Dakota’s lead to the Badlands, Rancho Coronado, and Dogtown. Each stop pairs a weapon with a written clue.",
         "caption": ""
@@ -147,27 +147,27 @@ const morganBlackhand = {
       {
         "kind": "heading",
         "level": 3,
-        "text": "Recovery objectives",
+        "text": "Loot objectives",
         "anchor": "quest-sympathy-for-the-devil"
       },
       {
         "kind": "text",
-        "text": "V recovers Lockstep in the Badlands, Panopticon in Rancho Coronado and Resolution in Dogtown."
+        "text": "V finds Lockstep in the Badlands, Panopticon in Rancho Coronado and Resolution in Dogtown."
       },
       {
         "kind": "mermaid",
         "diagram": "morgan-progression",
         "title": "Quest progression",
         "collapsed": true,
-        "alt": "After the opening conditions are met, entering the Badlands trigger starts a five-second timer for Dakota’s message.",
+        "alt": "The Badlands trigger starts a five-second timer for Dakota’s message. Opening it activates and tracks the quest.",
         "caption": ""
       },
       {
         "kind": "mermaid",
         "diagram": "morgan-retrieval-flow",
-        "title": "Weapon recovery objectives",
+        "title": "Weapon objectives and shard variants",
         "collapsed": true,
-        "alt": "The objectives appear one at a time. Recovering the third weapon completes the quest.",
+        "alt": "The first shard variant appears when the quest starts. The Lockstep and Panopticon inventory checks unlock the next regions. Finding Resolution ends the quest.",
         "caption": ""
       },
       {
@@ -216,7 +216,7 @@ const morganBlackhand = {
       },
       {
         "kind": "text",
-        "text": "While aiming, the rifle's sensor reveals enemies through cover. I traded fire rate and reload speed for precision and target information."
+        "text": "While aiming, the rifle's sensor reveals enemies through cover. The rifle fires and reloads more slowly in exchange for precise shots and a sensor that reveals enemies through cover."
       },
       {
         "slot": "gameplay-3",
@@ -255,7 +255,7 @@ const morganBlackhand = {
         "kind": "technical-quest-graph",
         "graph": "morgan-blackhand",
         "title": "Interactive quest graph",
-        "caption": "Select a Journal node to inspect the objective update, or search for an inventory condition to see what the quest checks."
+        "caption": "In the graph, nodes #35–38 show when each set of evidence becomes available."
       },
       {
         "kind": "heading",
@@ -305,7 +305,7 @@ const morganBlackhand = {
       },
       {
         "kind": "text",
-        "text": "I built the three discovery sites in WorldBuilder and connected the recoveries to the quest graph in WolvenKit."
+        "text": "I built the three discovery sites in WorldBuilder and connected the pickups to the quest graph in WolvenKit."
       },
       {
         "slot": "technical-3",

@@ -182,7 +182,7 @@ const caseStudies = {
     "iso": "2026-03-19",
     "role": "Quest Designer",
     "image": "assets/video-posters/lICsNDx9AHw.jpg",
-    "alt": "A wind farm gantry at the Badlands recovery site.",
+    "alt": "Lockstep, Panopticon, and Resolution displayed together.",
     "cover": "assets/project-art/morgan.png",
     "summary": "A tip from Dakota Smith sends V after three of Morgan Blackhand’s weapons across the Badlands, Rancho Coronado, and Dogtown.",
     "quests": [
@@ -193,20 +193,22 @@ const caseStudies = {
       ]
     ],
     "responsibilities": [
-      "Scripted Dakota’s message and the objectives for recovering Lockstep, Panopticon, and Resolution.",
-      "Staged the recovery sites and wrote the shards that point V to the next location.",
+      "Scripted Dakota’s message, the item checks, and when each location’s evidence appears.",
+      "Built the three discovery sites in WorldBuilder and wrote the records that connect them.",
       "Added journal objectives and map markers in version 2.0 after players reported losing the trail.",
-      "Designed the weapon concepts and worked with dnbnhlp on balance."
+      "Designed the weapon concepts and balanced the set with dnbnhlp."
     ],
     "collab": [
       [
         "dnbnhlp",
-        "Implemented the weapon mechanics in REDscript and TweakXL."
-      ]
+        "Implemented the weapon abilities in REDscript and TweakXL."
+      ],
+      ["Bill", "Advised on quest and mod structure and helped playtest."],
+      ["Kao", "Playtested the mod."]
     ],
     "media": [
       {
-        "id": "quest-sympathy-for-the-devil",
+        "id": "badlands-footage",
         "video": "lICsNDx9AHw"
       },
       {
@@ -222,7 +224,7 @@ const caseStudies = {
       {
         "id": "progression",
         "title": "Quest progression",
-        "copy": "The quest starts when V opens Dakota’s message. Each objective checks for the weapon in V’s inventory rather than a specific pickup interaction.",
+        "copy": "Dakota’s message starts the quest. Inventory checks control which objective and shard variant become available next.",
         "graphs": [
           "morgan-blackhand"
         ],
@@ -235,7 +237,7 @@ const caseStudies = {
       {
         "id": "release-history",
         "title": "Version 2.0 and existing saves",
-        "copy": "I kept the original shard clues alongside the new journal objectives. If V already recovered a weapon on an older save, the inventory check recognizes it without asking the player to pick it up again.",
+        "copy": "Version 2.0 added journal objectives and map markers while keeping the original shard clues.",
         "diagrams": [
           "morgan-iteration"
         ]
@@ -396,14 +398,30 @@ function caseChapters(item, c) {
     copy:'<div class="david-editorial-copy">'+p("I designed the weapons and Gorilla Arms as a set.")+"<dl class=\"david-equipment\"><div><dt>Sandy</dt><dd>Firing during Sandevistan costs no ammo or stamina. The damage bonus scales with time dilation.</dd></div><div><dt>Failsafe</dt><dd>Hits restore Operating System charge, with a larger refill when the ability is inactive.</dd></div><div><dt>Dynamo</dt><dd>Charged hits and kills build Adrenaline. The charge level and Adrenaline affect the chance of an EMP blast.</dd></div><div><dt>David’s Gorilla Arms</dt><dd>Taking damage or landing normal hits while Relic Punch is ready builds Charge. Charge can refresh Relic Punch or release a knockback blast.</dd></div></dl>"+'<div class="david-equipment-iteration">'+p("After launch, players reported that Failsafe could recharge the Operating System too often. dnbnhlp adjusted the recharge logic in version 1.2. The bonus based on missing charge applies only while the Operating System is inactive.")+'</div></div>'}
  ];
  return [
-   {id:"progression",title:"Following Dakota’s lead",short:"The recovery trail",layout:"routes",
-    copy:p(t[0].copy),
-    lead:d("morgan-narrative-trail"),after:media(1)+media(2)},
-   {id:"release-history",title:"Player guidance in version 2.0",short:"Version 2.0",layout:"comparison",
-    copy:p(t[1].copy),after:d("morgan-progression","morgan-retrieval-flow","morgan-iteration")},
-   {id:"challenges-iteration-results",title:"Panopticon",short:"Panopticon",layout:"reverse",
-    copy:p("Panopticon’s sensor marks enemies behind cover while V aims. I traded fire rate and reload speed for precision and target information."),
-    lead:proof(c.supplemental)}
+   {id:"progression",title:"Following Dakota’s lead",short:"The trail",layout:"comparison",
+    copy:'<div id="quest-sympathy-for-the-devil" class="morgan-prose" tabindex="-1">'+p("Morgan Blackhand never appears in this quest.")+p("Dakota sends V into the Badlands after receiving intercepted Arasaka communications. I wrote the records at each site from different points of view. Together they trace how the weapons changed hands, without settling what happened to Blackhand.")+'</div>',
+    after:'<div class="case-evidence-cards morgan-stops">'+[
+      ["Lockstep · Badlands wind farm","I staged the Badlands ambush with two vehicles and six Arasaka bodies near the wind farm gantry. The shard beside Lockstep records a shot through an armored vehicle and tracks a lone heat signature toward Santo Domingo. The survivors agree to blame Militech.",0],
+      ["Panopticon · Rancho Coronado","I placed Panopticon and its shard in a Combat Cab garage. The report describes a man with a black cyberarm who left the rifle as payment for passage through the stadium tunnels. He entered Dogtown with a knife strapped to his ankle.",1],
+      ["Resolution · Dogtown lookout","A blood trail and a body mark the last stop. The shard records Blackhand confronting Vesper over a leak to Hansen, then cutting contact with his handler. It gives V no new lead on his whereabouts.",2]
+    ].map(([title,copy,i])=>'<article class="case-evidence-card"><h3>'+escapeHtml(title)+'</h3>'+p(copy)+media(i)+'</article>').join("")+'</div>'},
+   {id:"quest-logic",title:"How the quest advances",short:"Quest logic",layout:"text",
+    copy:'<div class="morgan-prose">'+p("The graph checks Dakota’s vanilla intro fact and waits one in-game minute before checking the Badlands trigger. Reaching the area starts a five-second timer for Dakota’s text. Opening her message adds the quest to the journal and tracks the first objective.")+p("At #35, I hid all three shard variants. Opening Dakota’s message enables the Badlands variant at #38. The inventory check for Lockstep then unlocks the Rancho Coronado evidence at #36, and Panopticon unlocks Dogtown at #37. Each check updates the journal.")+'</div>',
+    after:'<div class="morgan-diagram-pair">'+d("morgan-progression","morgan-retrieval-flow")+'</div>'},
+   {id:"release-history",title:"Player guidance in version 2.0",short:"Version 2.0",layout:"text",
+    copy:'<div class="morgan-prose">'+p("I released the three weapons as a scavenger hunt. Players reported losing the trail between pickups, so I added journal objectives and map markers in version 2.0. I kept the original shards for players who wanted to follow the evidence.")+'</div>',
+    after:'<div class="morgan-iteration-body"><div class="morgan-comparison">'+
+      '<article><h3>Original release</h3><ol><li>Find the scene in the Badlands.</li><li>Read the shard for the next lead.</li><li>Work out where to search next.</li></ol></article>'+
+      '<article><h3>Version 2.0</h3><ol><li>Open Dakota’s message to start tracking the quest.</li><li>Use the journal objective and map marker to find the weapon.</li><li>Read the same shard for the story. Having the weapon completes the objective.</li></ol></article>'+
+      '</div><div class="morgan-save-note"><h3>Saves from the first release</h3>'+p("One player who updated after looting Lockstep reported being sent back to the Badlands. The current objectives check V’s inventory instead of requiring a new pickup. That check doesn’t cover every older save.")+'</div></div>'},
+   {id:"challenges-iteration-results",title:"Designing the weapon set",short:"Weapon design",layout:"gallery",
+    copy:'<div class="morgan-prose">'+p("I wanted V to finish a fight with Resolution and return to a loaded gun. All three weapon types use the game’s Cool perk tree, so the pistol, rifle and throwing knife can fit the same build.")+'</div>',
+    after:'<div class="morgan-weapon-content"><div class="morgan-weapon-grid">'+[
+      ["Lockstep","Lexington","Consecutive hits on the same target build damage and increase the chance of slowing them. The pistol hits harder at the cost of a slower fire rate and reload."],
+      ["Panopticon","Achilles","The rifle’s sensor reveals enemies through cover while V aims. Its precise shots come with a slower fire rate and a longer reload."],
+      ["Resolution","Neurotoxin Knife","A thrown headshot can execute an eligible enemy at low Health. A kill grants a brief movement boost and reloads the next firearm V switches to within five seconds."]
+    ].map(([name,model,copy])=>'<article><h3>'+escapeHtml(name)+'</h3><p class="morgan-model">'+escapeHtml(model)+'</p>'+p(copy)+'</article>').join("")+
+      '</div><div class="morgan-demo">'+proof(c.supplemental)+'</div></div>'}
  ];
 }
 function caseChapter(entry) {
@@ -419,7 +437,7 @@ function portfolioCase(item){
     '<dl class="project-details"><div><dt>Role</dt><dd>'+escapeHtml(c.role)+'</dd></div><div><dt>Released</dt><dd><time datetime="'+c.iso+'">'+escapeHtml(c.date)+'</time></dd></div></dl>'+
     '<div class="project-links"><a href="'+item.release+'" rel="noreferrer">View on Nexus Mods</a></div>'+
   '</header><div class="case-artwork">'+
-   (item.art==="alt"?'<figure class="case-still"><img src="assets/alt-release/case-interior.webp" width="1440" height="810" alt="A dimly lit interior with an illuminated doorway and a wall of storage drawers." fetchpriority="high" decoding="async"><figcaption>Pandora’s Box, from the Nexus Mods release gallery.</figcaption></figure>':galleryProof(lead).replace('loading="lazy"', 'fetchpriority="high"'))+
+   (item.art==="alt"?'<figure class="case-still"><img src="assets/alt-release/case-interior.webp" width="1440" height="810" alt="A dimly lit interior with an illuminated doorway and a wall of storage drawers." fetchpriority="high" decoding="async"><figcaption>Pandora’s Box, from the Nexus Mods release gallery.</figcaption></figure>':item.art==="morgan"?'<figure class="case-still"><img src="assets/morgan-release/blackhand-loadout.png" alt="'+escapeHtml(c.alt)+'" fetchpriority="high" decoding="async"><figcaption>The three weapons in Blackhand’s loadout.</figcaption></figure>':galleryProof(lead).replace('loading="lazy"', 'fetchpriority="high"'))+
   '</div></div>'+
   '<nav class="project-jump case-toc" aria-label="On this page"><a href="#responsibilities">Responsibilities</a>'+
    chapters.map(e=>'<a href="#'+e.id+'">'+escapeHtml(e.short)+'</a>').join("")+'</nav>'+
@@ -639,7 +657,7 @@ function about() {
   </main>`;
 }
 
-const graphForDiagram = {"alt-infiltration":"alt-gig","david-dependencies":"david-martinez","morgan-narrative-trail":"morgan-blackhand"};
+const graphForDiagram = {"alt-infiltration":"alt-gig","david-dependencies":"david-martinez","morgan-retrieval-flow":"morgan-blackhand"};
 function diagramFigure(diagram, showTitle = true, graph = "") {
   if (!diagram) return "";
   const [width,height] = diagramDimensions[diagram.id];
