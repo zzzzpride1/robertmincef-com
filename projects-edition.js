@@ -351,6 +351,8 @@ function caseChapters(item, c) {
    return p(blocks[i+1].text);
  };
 
+ // Future clip: add a YouTube entry under projectMedia["pandoras-box"]["bringing-the-dead-back-to-life"][""].
+ const arenaFootage=item.art==="alt" && fieldBlocks["bringing-the-dead-back-to-life"]?.find(block=>block.kind==="youtube");
  if(item.art==="alt") return [
    {id:"security",title:"Infiltration & security",short:"Infiltration",layout:"routes",
     copy:narrative("estate")+p(t[0].copy),lead:media(0), after:d("alt-infiltration")},
@@ -358,8 +360,10 @@ function caseChapters(item, c) {
     copy:p(t[1].copy),lead:media(1), after:photo(t[1].images[1])+photo(t[1].images[0])},
    {id:"scenes",title:"First-person cinematics",short:"Cinematics",layout:"scene",
     copy:p(t[2].copy),lead:photo(t[2].images[0])},
-   {id:"world-state",title:"Combat scripting",short:"Combat",layout:"arena",
-    copy:p(t[3].copy),lead:photo("assets/alt-release/tower-arena-overview.webp")},
+   {id:"bringing-the-dead-back-to-life",title:"Bringing the dead back to life",short:"Encounter design",layout:"arena",
+    copy:p("I wanted players to walk past their future enemies without realizing it.")+p("Nine Arasaka soldiers lie motionless around the arena when V arrives. I staged them as part of the aftermath, giving V a clue about what happened here before the fight begins.")+p("When T-Bug reactivates them in the second phase, the same room plays differently. The bodies V passed on the way in are now a threat from several directions."),lead:photo("assets/alt-release/tower-arena-overview.webp"),after:arenaFootage ? fieldBlock(arenaFootage) : ""},
+   {id:"world-state",title:"Combat scripting",short:"Combat",layout:"text",
+    copy:'<div class="encounter-implementation">'+p("In playtesting, gunfire could make a soldier stand up early, even with sight and hearing disabled. I staged the soldiers in Workspots and gave each one a no-reaction preset so they would stay put until the summon.")+p("dnbnhlp designed and scripted T-Bug's combat behavior. When his script signals the summon, my quest graph cues the electrical effect, restores the soldiers' default reactions, and clears their dormant status before sending them into combat.")+p("Clearing the reinforcements quickly limits T-Bug's recovery. After the fight, the quest restores the Tower entrance to the state that matches the player's progress in Never Fade Away.")+'</div>'},
    {id:"challenges-iteration-results",title:"Equipment & gameplay",short:"Equipment",layout:"equipment",
     copy:'<div id="soulkiller" data-vit-destination tabindex="-1">'+p(altCunningham.chapters["challenges-iteration-results"].find(b=>b.kind==="text"&&b.text.includes("Lazarus Mk.1"))?.text || "")+proof(c.supplemental)+'</div>',lead:media(2)}
  ];
@@ -385,7 +389,7 @@ function caseChapters(item, c) {
  ];
 }
 function caseChapter(entry) {
- return '<section class="case-chapter case-chapter--'+entry.layout+'" id="'+entry.id+'" aria-labelledby="'+entry.id+'-heading"'+(["security","evidence","scenes","world-state"].includes(entry.id)?' data-vit-destination tabindex="-1"':'')+'><div class="case-chapter-main"><div class="case-chapter-copy"><h2 id="'+entry.id+'-heading">'+escapeHtml(entry.title)+'</h2>'+entry.copy+'</div>'+(entry.lead?'<div class="case-chapter-lead">'+entry.lead+'</div>':'')+'</div>'+(entry.after?'<div class="case-chapter-evidence">'+entry.after+'</div>':'')+'</section>';
+ return '<section class="case-chapter case-chapter--'+entry.layout+'" id="'+entry.id+'" aria-labelledby="'+entry.id+'-heading"'+(["security","evidence","scenes","bringing-the-dead-back-to-life","world-state"].includes(entry.id)?' data-vit-destination tabindex="-1"':'')+'><div class="case-chapter-main"><div class="case-chapter-copy"><h2 id="'+entry.id+'-heading">'+escapeHtml(entry.title)+'</h2>'+entry.copy+'</div>'+(entry.lead?'<div class="case-chapter-lead">'+entry.lead+'</div>':'')+'</div>'+(entry.after?'<div class="case-chapter-evidence">'+entry.after+'</div>':'')+'</section>';
 }
 function portfolioCase(item){
  const c=caseStudies[item.id], lead=c.media[0], chapters=caseChapters(item,c);

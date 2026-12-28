@@ -143,3 +143,5 @@
 @media (max-width:520px) {
  .case-chapter--dependency .case-chapter-lead { grid-template-columns:minmax(0,1fr); }
 }
+
+.case-study[data-project="pandoras-box"] .encounter-implementation p + p { margin-top:12px; }
