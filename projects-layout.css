@@ -1,0 +1,55 @@
+/* Compact editorial framing for Projects only. The shared cover DOM stays intact. */
+.project-showcase {
+  padding-block:clamp(23px,2.4vw,36px) clamp(10px,2.1vw,25px);
+}
+.project-showcase .showcase-caption {
+  text-align:center;
+  margin:0 auto clamp(12px,1.2vw,17px);
+}
+.project-showcase .showcase-title {
+  position:absolute;
+  inline-size:1px;
+  block-size:1px;
+  margin:-1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+.project-showcase .showcase-caption .intro-note {
+  max-width:66ch;
+  margin:0 auto;
+  color:var(--secondary);
+  font-size:clamp(.94rem,1.28vw,1.12rem);
+  line-height:1.55;
+  text-wrap:balance;
+}
+.project-showcase .coverflow {
+  padding-block:clamp(6px,.8vw,10px) clamp(11px,1.8vw,23px);
+}
+.project-showcase .flow-stage {
+  max-width:min(1240px,125vh);
+  aspect-ratio:2.43;
+}
+.project-showcase .flow-card {
+  width:69.5%;
+}
+.project-showcase .flow-wing {
+  align-items:center;
+  padding:0;
+}
+.project-showcase .flow-copy {
+  margin-top:clamp(16px,1.65vw,24px);
+}
+.project-showcase .flow-copy h2 { font-size:clamp(29px,3.65vw,53px); }
+body:has(.project-showcase) .site-footer {
+  margin-top:clamp(32px,5vw,71px);
+}
+@media (max-width:760px) {
+  .project-showcase { padding-top:clamp(24px,6.6vw,42px); }
+  .project-showcase .showcase-caption { margin-bottom:clamp(15px,4.6vw,32px); }
+  .project-showcase .showcase-caption .intro-note { max-width:42ch; }
+  .project-showcase .flow-stage { aspect-ratio:2.19; }
+  .project-showcase .flow-card { width:76%; }
+  .project-showcase .flow-copy { margin-top:clamp(16px,5vw,26px); }
+  body:has(.project-showcase) .site-footer { margin-top:clamp(28px,6vw,48px); }
+}

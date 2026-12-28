@@ -297,9 +297,9 @@ function coverFlow(){
 
 
 function portfolioHome(){
- return `<main id="main" class="shell projects-home" tabindex="-1">
-  <header class="intro editorial-intro">
-    <div><h1>Robert Mincef</h1><p class="professional-title">Quest &amp; Technical Designer</p></div>
+ return `<main id="main" class="shell projects-home project-showcase" tabindex="-1">
+  <header class="showcase-caption">
+    <h1 class="showcase-title">Projects</h1>
     <p class="intro-note">I design and implement quests, from the first narrative idea to the final playable encounter.</p>
   </header>
   ${coverFlow()}
@@ -361,7 +361,7 @@ function caseChapters(item, c) {
    {id:"world-state",title:"Combat scripting",short:"Combat",layout:"arena",
     copy:p(t[3].copy),lead:photo("assets/alt-release/tower-arena-overview.webp")},
    {id:"challenges-iteration-results",title:"Equipment & gameplay",short:"Equipment",layout:"equipment",
-    copy:proof(c.supplemental),lead:media(2)}
+    copy:'<div id="soulkiller" data-vit-destination tabindex="-1">'+p(altCunningham.chapters["challenges-iteration-results"].find(b=>b.kind==="text"&&b.text.includes("Lazarus Mk.1"))?.text || "")+proof(c.supplemental)+'</div>',lead:media(2)}
  ];
  if(item.art==="david") return [
    {id:"pickup-rules",title:"Alternate pickup locations",short:"Pickup locations",layout:"comparison",
@@ -385,7 +385,7 @@ function caseChapters(item, c) {
  ];
 }
 function caseChapter(entry) {
- return '<section class="case-chapter case-chapter--'+entry.layout+'" id="'+entry.id+'" aria-labelledby="'+entry.id+'-heading"><div class="case-chapter-main"><div class="case-chapter-copy"><h2 id="'+entry.id+'-heading">'+escapeHtml(entry.title)+'</h2>'+entry.copy+'</div>'+(entry.lead?'<div class="case-chapter-lead">'+entry.lead+'</div>':'')+'</div>'+(entry.after?'<div class="case-chapter-evidence">'+entry.after+'</div>':'')+'</section>';
+ return '<section class="case-chapter case-chapter--'+entry.layout+'" id="'+entry.id+'" aria-labelledby="'+entry.id+'-heading"'+(["security","evidence","scenes","world-state"].includes(entry.id)?' data-vit-destination tabindex="-1"':'')+'><div class="case-chapter-main"><div class="case-chapter-copy"><h2 id="'+entry.id+'-heading">'+escapeHtml(entry.title)+'</h2>'+entry.copy+'</div>'+(entry.lead?'<div class="case-chapter-lead">'+entry.lead+'</div>':'')+'</div>'+(entry.after?'<div class="case-chapter-evidence">'+entry.after+'</div>':'')+'</section>';
 }
 function portfolioCase(item){
  const c=caseStudies[item.id], lead=c.media[0], chapters=caseChapters(item,c);
@@ -393,7 +393,7 @@ function portfolioCase(item){
   '<a class="back-to-projects" href="?view=projects">All projects</a>'+
   '<div class="case-opening" id="project-overview" data-art="'+item.art+'"><header class="project-lead">'+
     '<p class="project-character">'+escapeHtml(item.character)+' <span aria-hidden="true">/</span> '+projectStyle[item.id].focus+'</p>'+
-    '<h1>'+escapeHtml(c.title)+'</h1><p class="project-premise">'+escapeHtml(c.summary)+'</p>'+
+    '<h1>'+escapeHtml(c.title)+'</h1><p class="project-premise"'+(item.art==="alt"?' id="story" data-vit-destination tabindex="-1"':'')+'>'+escapeHtml(c.summary)+'</p>'+
     '<dl class="project-details"><div><dt>Role</dt><dd>'+escapeHtml(c.role)+'</dd></div><div><dt>Released</dt><dd><time datetime="'+c.iso+'">'+escapeHtml(c.date)+'</time></dd></div></dl>'+
     '<div class="project-links"><a href="'+item.release+'" rel="noreferrer">View on Nexus Mods</a></div>'+
   '</header><div class="case-artwork">'+
@@ -622,7 +622,7 @@ function diagramFigure(diagram, showTitle = true, graph = "") {
   if (!diagram) return "";
   const [width,height] = diagramDimensions[diagram.id];
   const evidence = graph ? mediaEntries.find(b=>b.kind==="technical-quest-graph"&&b.graph===graph) : null;
-  let html = '<figure class="quest-figure mermaid-figure">'
+  let html = '<figure class="quest-figure mermaid-figure"'+(graph==="alt-gig"?' id="quest-graph" data-vit-destination tabindex="-1"':'')+'>'
     +(showTitle ? '<figcaption>'+escapeHtml(diagram.title)+'</figcaption>' : '')
     +'<div class="diagram-surface'+(evidence?' diagram-surface--graph':'')+'">'
     +'<button type="button" class="mermaid-trigger" data-mermaid-open="'+diagram.id+'" aria-label="Enlarge diagram: '+escapeHtml(diagram.title)+'" aria-describedby="description-'+diagram.id+'">'
@@ -1062,7 +1062,12 @@ function revealLinkedSection() {
   for (let parent = section.parentElement; parent; parent = parent.parentElement) {
     if (parent.tagName === "DETAILS") parent.open = true;
   }
-  requestAnimationFrame(() => section.scrollIntoView());
+  requestAnimationFrame(() => {
+    if (section.hasAttribute("data-vit-destination")) {
+      section.scrollIntoView({block:"start",behavior:"instant"});
+      section.focus({preventScroll:true});
+    } else section.scrollIntoView();
+  });
 }
 
 revealLinkedSection();

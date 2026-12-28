@@ -78,14 +78,17 @@ html[data-vitruvian="opening"] .vit-portal{mask-image:radial-gradient(circle at 
   .vit-note[data-id="scripting"]{left:calc(var(--left) + 5.4px)}
   .vit-note[data-id="level-design"]{left:calc(var(--left) - 5.4px)}
 }
-@media (min-width:821px) and (max-width:1100px){
-  .vit-hero{gap:clamp(40px,6.1vw,65px)}
-  .vit-figure{width:min(88%,76svh,810px);margin-inline:9px auto}
+/* The grid gap is space for the outer annotation labels, not just for the SVG. */
+@media (min-width:821px){
+  .vit-hero{gap:clamp(49px,6.1vw,155px)}
+  .vit-figure{width:min(86%,72svh,1180px);margin-inline:auto}
 }
-@media (min-width:1101px) and (max-width:1299px){
+@media (min-width:481px) and (max-width:820px){
+  .vit-figure{width:min(100%,53svh,540px,calc((100vw - 33px)*.78))}
+}
+@media (min-width:821px) and (max-width:1100px){
   .vit-note[data-id="level-design"] .vit-word{display:block}
 }
-@media (min-width:1300px){
-  .vit-figure{left:-12px}
-  .vit-copy{position:relative;left:36px}
-}
+.vit-note{text-decoration:none!important}
+.vit-run .vit-note:focus-visible{animation:none}
+[data-vit-destination]{scroll-margin-top:clamp(73px,9vh,112px)}

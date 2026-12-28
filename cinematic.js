@@ -17,7 +17,7 @@
     const id = url.searchParams.get("project") || url.hash.replace(/^#(?:project-)?/, "");
     const project = order.includes(id) ? id : null;
     return {project, anchor: !!url.hash && url.hash.slice(1).replace(/^project-/, "") !== project,
-      view: url.searchParams.get("view") || "home"};
+      view: url.searchParams.get("view") || "home", intro: !project && !url.searchParams.has("view") && !url.hash};
   }
 
   const initial = route(location.href);
@@ -57,12 +57,14 @@
     if (!vt.types?.add || activation?.navigationType === "reload") return;
     const from = route(activation?.from?.url);
     const to = route(activation?.entry?.url);
-    if (!from || !to || from.anchor || to.anchor || from.project === to.project) return;
+    if (!from || !to) return;
+    if ((from.intro && to.anchor) || (to.intro && from.anchor)) { vt.skipTransition(); return; }
+    if (from.anchor || to.anchor || from.project === to.project) return;
     const opening = !from.project && !!to.project;
     const returning = !!from.project && !to.project;
     const switching = !!from.project && !!to.project;
-    const fromList = ["home", "work"].includes(from.view);
-    const toList = ["home", "work"].includes(to.view);
+    const fromList = ["home", "work", "projects"].includes(from.view);
+    const toList = ["home", "work", "projects"].includes(to.view);
     const kind = opening && fromList ? "case-open" : returning && toList ? "case-return" :
       switching ? (order.indexOf(to.project) > order.indexOf(from.project) ? "case-next" : "case-previous") : null;
     if (!kind || document.querySelector("dialog[open]")) return;
