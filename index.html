@@ -545,7 +545,7 @@ html[data-palette], body { background:var(--paper); color:var(--ink); }
 </style>
   <script defer src="interactions.js?v=27"></script>
   <script defer src="motion.js?v=20"></script>
-<script>(()=>{const p=new URLSearchParams(location.search);if(!p.has("view")&&!p.has("project")&&!location.hash){document.documentElement.dataset.vitruvian="visible";}})();</script>
+<script>(()=>{if(location.pathname==="/"&&!location.search&&location.href.split("#",1)[0].endsWith("?"))history.replaceState(history.state,"","/"+location.hash);const p=new URLSearchParams(location.search);if(!p.has("view")&&!p.has("project")&&!location.hash){document.documentElement.dataset.vitruvian="visible";}})();</script>
   <link rel="stylesheet" href="assets/vitruvian/intro.css?v=seven-notes1">
   <script defer src="assets/vitruvian/intro.js?v=vitruvian1"></script>
 </head>
