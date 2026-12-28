@@ -300,7 +300,7 @@ function portfolioHome(){
  return `<main id="main" class="shell projects-home" tabindex="-1">
   <header class="intro editorial-intro">
     <div><h1>Robert Mincef</h1><p class="professional-title">Quest &amp; Technical Designer</p></div>
-    <p class="intro-note">I write and script quests, build locations, and stage first-person scenes in <em>Cyberpunk 2077</em>.</p>
+    <p class="intro-note">I design and implement quests, from the first narrative idea to the final playable encounter.</p>
   </header>
   ${coverFlow()}
  </main>`;
@@ -390,7 +390,7 @@ function caseChapter(entry) {
 function portfolioCase(item){
  const c=caseStudies[item.id], lead=c.media[0], chapters=caseChapters(item,c);
  return '<main id="main" class="shell work-project case-study" data-project="'+item.id+'" tabindex="-1">'+
-  '<a class="back-to-projects" href="?">All projects</a>'+
+  '<a class="back-to-projects" href="?view=projects">All projects</a>'+
   '<div class="case-opening" id="project-overview" data-art="'+item.art+'"><header class="project-lead">'+
     '<p class="project-character">'+escapeHtml(item.character)+' <span aria-hidden="true">/</span> '+projectStyle[item.id].focus+'</p>'+
     '<h1>'+escapeHtml(c.title)+'</h1><p class="project-premise">'+escapeHtml(c.summary)+'</p>'+
@@ -529,11 +529,11 @@ function gallery(items) {
 function header() {
   return `<header class="site-header">
     <div class="shell mast">
-      <a class="brand" href="?" aria-label="Robert Mincef, home">
+      <a class="brand" href="./" aria-label="Robert Mincef, introduction">
         <span>Robert Mincef</span>
       </a>
       <nav class="primary" aria-label="Primary">
-        <a href="?"${active("home")}>Projects</a>
+        <a href="?view=projects"${active("home")}>Projects</a>
         <a href="?view=about"${active("about")}>About</a>
       </nav>
     </div>
@@ -554,7 +554,7 @@ function contactLinks({showAddress = false} = {}) {
 
 function footer() {
   return `<footer class="shell site-footer">
-    <p><a href="?">Robert Mincef</a></p>
+    <p><a href="?view=projects">Robert Mincef</a></p>
     ${contactLinks()}
   </footer>`;
 }
@@ -812,7 +812,7 @@ function fieldCaseStudy(item) {
   const overviewProse = fieldMaterial(overview.filter(block => block.kind === "text"));
   const overviewMedia = fieldMaterial(overview.filter(block => block.kind !== "text"));
   return `<main id="main" tabindex="-1" class="shell case-study field-case"${item.editorial ? ' data-project="' + item.id + '"' : ""}>
-    <a class="back-link" href="?"><span aria-hidden="true">←</span> All work</a>
+    <a class="back-link" href="?view=projects"><span aria-hidden="true">←</span> All work</a>
     <div class="case-reading">
     <section class="field-overview field-split" id="project-overview" aria-labelledby="overview-title" tabindex="-1">
       <div class="field-overview-copy">
