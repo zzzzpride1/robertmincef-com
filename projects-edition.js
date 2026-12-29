@@ -318,11 +318,12 @@ function portfolioAbout(){
  return `<main id="main" class="shell about-portfolio" tabindex="-1">
    <header class="intro editorial-intro"><h1>About</h1><p class="intro-note">Robert Mincef<br>Quest &amp; Technical Designer</p></header>
    <div class="about-columns">
-     <section class="about-copy" aria-label="About my work">
-       <p class="about-opening">I started modding <em>Cyberpunk 2077</em> with a scavenger hunt for Morgan Blackhand’s weapons.</p>
-       <p>At first, the notes at each site were the only directions. When players told me they'd lost the trail, I added journal objectives. I still like writing clues that give players a reason to look around the room.</p>
-       <p>I studied biochemistry and molecular biology. I spent ten years singing in the Bucharest National Opera’s children’s choir, and I’ve also sung solo in rock shows.</p>
-       <p>If you’re new to my work, I’d start with <a href="?project=pandoras-box">Pandora’s Box</a>.</p>
+     <section class="about-copy" aria-label="Biography">
+       <p>As a kid, I could spend an unreasonable amount of time watching frogs. I was usually restless, but I could sit still for that. At my grandparents’ place, there was a hayloft above the stable. It was warm and dark, and I’d go up there whenever I needed some quiet.</p>
+       <p>I spent ten years singing in the children’s choir at the Bucharest National Opera. What I remember most vividly is the wait before a performance, just before the curtain went up. Our conductor also organized a rock concert where I got to sing Queen’s “<em>Love of My Life</em>” as a soloist.</p>
+       <p>I wanted to be a doctor when I was little. I eventually studied biochemistry and molecular biology. One of my favorite things about science is how quickly you can go from thinking you understand something to having to start all over again. I could happily spend hours talking about gene therapy.</p>
+       <p>Some of my earliest gaming memories are of playing <em>FIFA</em> with my dad. He had the controller. I had the keyboard. I still play on PC.</p>
+       <p>Someday, I’d like to write a story about unrequited love. I’d be curious to see how differently people interpret it, depending on whom it reminds them of.</p>
      </section>
      <aside class="about-aside">
        <h2>Contact</h2>${contactLinks({showAddress: true})}
