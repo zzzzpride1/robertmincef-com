@@ -319,11 +319,11 @@ function portfolioAbout(){
    <header class="intro editorial-intro"><h1>About</h1><p class="intro-note">Robert Mincef<br>Quest &amp; Technical Designer</p></header>
    <div class="about-columns">
      <section class="about-copy" aria-label="Biography">
-       <p>As a kid, I could spend an unreasonable amount of time watching frogs. I was usually restless, but I could sit still for that. At my grandparents’ place, there was a hayloft above the stable. It was warm and dark, and I’d go up there whenever I needed some quiet.</p>
-       <p>I spent ten years singing in the children’s choir at the Bucharest National Opera. What I remember most vividly is the wait before a performance, just before the curtain went up. Our conductor also organized a rock concert where I got to sing Queen’s “<em>Love of My Life</em>” as a soloist.</p>
-       <p>I wanted to be a doctor when I was little. I eventually studied biochemistry and molecular biology. One of my favorite things about science is how quickly you can go from thinking you understand something to having to start all over again. I could happily spend hours talking about gene therapy.</p>
-       <p>Some of my earliest gaming memories are of playing <em>FIFA</em> with my dad. He had the controller. I had the keyboard. I still play on PC.</p>
-       <p>Someday, I’d like to write a story about unrequited love. I’d be curious to see how differently people interpret it, depending on whom it reminds them of.</p>
+       <p>I was a rather restless kid who could somehow spend hours watching frogs. My fascination with nature eventually led me to study biochemistry and molecular biology. I’ve always liked how science leaves room for interpretation, even in its most precise disciplines.</p>
+       <p>I also spent ten years singing in the children’s choir at the Bucharest National Opera, with the occasional detour into rock music. One of those detours involved singing Queen’s <em>Love of My Life</em> as a soloist.</p>
+       <p>Music is still a constant in my life, and lately I’ve taken an interest in painting.</p>
+       <p>My earliest gaming memories involve playing <em>FIFA</em> with my dad. He had the controller, I had the keyboard. Some things haven’t changed.</p>
+       <p>I’m particularly drawn to stories that leave room for interpretation. I like the idea that two people can experience the same story and walk away with entirely different feelings about it.</p>
      </section>
      <aside class="about-aside">
        <h2>Contact</h2>${contactLinks({showAddress: true})}
